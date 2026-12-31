@@ -2,7 +2,7 @@ import PondKit
 import SwiftUI
 
 // 包子音乐全新主界面：奶油底 + 大封面 + 播放控制，替换原来的卵石鱼池主屏。
-// 搜索 / 今天 / 我的 / 设置等原功能仍走原 MusicPanel（sheet 打开，见 BaoziPanelHost）。
+// 搜索 / 今天 / 我的 / 设置等原功能仍走 MusicPanel（已改奶油风）（sheet 打开，见 BaoziPanelHost）。
 
 enum BaoziTheme {
     static let cream = Color(red: 1.0, green: 0.95, blue: 0.87)
@@ -11,7 +11,7 @@ enum BaoziTheme {
     static let pinkSoft = Color(red: 1.0, green: 0.78, blue: 0.68)
     static let brown = Color(red: 0.32, green: 0.19, blue: 0.12)
     static let brownSoft = Color(red: 0.55, green: 0.40, blue: 0.30)
-    static let panelBG = Color(red: 0.20, green: 0.13, blue: 0.09)
+    static let panelBG = Color(red: 1.0, green: 0.95, blue: 0.87)
 }
 
 struct BaoziRoot: View {
@@ -305,10 +305,10 @@ struct BaoziPanelHost: View {
 
     var body: some View {
         ZStack {
-            BaoziTheme.panelBG.ignoresSafeArea()
+            LinearGradient(colors: [BaoziTheme.cream, BaoziTheme.creamDeep], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             content
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(BaoziTheme.brown)
         .environment(\.insideGlass, true)
         .onChange(of: songMenu.commentsOpen) { _, open in
             if open { commentsPage = true; songMenu.commentsOpen = false }
@@ -338,7 +338,7 @@ struct BaoziPanelHost: View {
                     Button { close() } label: {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 24))
-                            .foregroundStyle(.white.opacity(0.55))
+                            .foregroundStyle(BaoziTheme.brown.opacity(0.45))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("关闭")

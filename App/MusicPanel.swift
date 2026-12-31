@@ -57,11 +57,11 @@ struct TabStrip: View {
             ForEach(PanelTab.allCases, id: \.self) { t in
                 Button { withAnimation(.snappy) { tab = t } } label: {
                     Text(t.rawValue).font(.system(size: 15, weight: tab == t ? .bold : .medium))
-                        .foregroundStyle(tab == t ? .white : .white.opacity(0.6))
+                        .foregroundStyle(tab == t ? Color.white : BaoziTheme.brown.opacity(0.65))
                         .frame(maxWidth: .infinity).frame(height: 36)
                         .background {
                             if tab == t {
-                                Capsule().fill(.white.opacity(0.18)).matchedGeometryEffect(id: "tab", in: ns)
+                                Capsule().fill(BaoziTheme.pink).matchedGeometryEffect(id: "tab", in: ns)
                             }
                         }
                         .contentShape(Capsule())

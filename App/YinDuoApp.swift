@@ -13,7 +13,7 @@ struct YinDuoApp: App {
     }
     var body: some Scene {
         // 包子音乐全新主界面（BaoziHome.swift），不再用卵石鱼池主屏 YinDuoRoot
-        WindowGroup { BaoziRoot().tint(Color(red: 1.0, green: 0.56, blue: 0.42)).preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
+        WindowGroup { BaoziRoot().tint(Color(red: 1.0, green: 0.56, blue: 0.42)).preferredColorScheme(.light).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
     }
 }
 

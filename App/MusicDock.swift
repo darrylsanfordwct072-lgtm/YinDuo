@@ -1075,16 +1075,16 @@ private struct LiquidGlassMod<S: Shape>: ViewModifier {
         if inside {
             content.background {
                 ZStack {
-                    shape.fill(Color.white.opacity(0.10))
+                    shape.fill(Color.white.opacity(0.68))
                     if let tint { shape.fill(tint.opacity(0.9)) }
-                    shape.stroke(Color.white.opacity(0.22), lineWidth: 0.6)
+                    shape.stroke(BaoziTheme.pinkSoft.opacity(0.55), lineWidth: 0.8)
                 }
             }
         } else if #available(iOS 26.0, *) {
             let g: Glass = interactive ? .regular.interactive() : .regular
             content.glassEffect(tint.map { g.tint($0) } ?? g, in: shape)
         } else {
-            content.background(.ultraThinMaterial, in: shape)
+            content.background(Color.white.opacity(0.72), in: shape)
         }
     }
 }

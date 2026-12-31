@@ -45,7 +45,7 @@ struct PondSFXChipRow: View {
                         } label: {
                             Text(o.name)
                                 .font(.subheadline.weight(current == o.id ? .semibold : .regular))
-                                .foregroundStyle(current == o.id ? Color.white : Color.primary)
+                                .foregroundStyle(current == o.id ? BaoziTheme.brown : Color.primary)
                                 .padding(.horizontal, 14).padding(.vertical, 7)
                                 .background(Capsule().fill(current == o.id ? Color.accentColor : Color.secondary.opacity(0.18)))
                                 .fixedSize()

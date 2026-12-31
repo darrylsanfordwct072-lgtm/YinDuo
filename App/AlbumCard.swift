@@ -26,7 +26,7 @@ struct AlbumCard: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(info?.albumName.nonEmpty ?? player.title)
                         .font(.system(size: 18, weight: .bold)).lineLimit(2)
-                    Text(player.artist).font(.system(size: 14, weight: .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
+                    Text(player.artist).font(.system(size: 14, weight: .medium)).foregroundStyle(BaoziTheme.brown.opacity(0.75)).lineLimit(1)
                     Spacer(minLength: 2)
                     if let d = info?.releaseDate { meta("发行", d.formatted(.dateTime.year().month().day().locale(Locale(identifier: "zh_CN")))) }
                     if let n = info?.albumTrackCount, n > 0 { meta("曲目", "共 \(n) 首") }
@@ -38,12 +38,12 @@ struct AlbumCard: View {
                 .frame(height: coverSize)
             }
             HStack(spacing: 10) {
-                pill(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : .white,
+                pill(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : BaoziTheme.brown,
                      text: count(info?.likeCount, "喜欢")) { player.toggleLike() }
                 pill("text.bubble", text: count(info?.commentCount, "评论"), action: comments)
                 if let url = info?.shareURL {
                     ShareLink(item: url, subject: Text(player.title), message: Text("\(player.title) - \(player.artist)")) {
-                        pillLabel("arrowshape.turn.up.right", tint: .white, text: count(info?.shareCount, "转发"))
+                        pillLabel("arrowshape.turn.up.right", tint: BaoziTheme.brown, text: count(info?.shareCount, "转发"))
                     }
                     .buttonStyle(.plain)
                 }
@@ -67,13 +67,13 @@ struct AlbumCard: View {
 
     private func meta(_ k: String, _ v: String) -> some View {
         HStack(spacing: 6) {
-            Text(k).foregroundStyle(.white.opacity(0.45))
-            Text(v).foregroundStyle(.white.opacity(0.8)).lineLimit(1)
+            Text(k).foregroundStyle(BaoziTheme.brown.opacity(0.45))
+            Text(v).foregroundStyle(BaoziTheme.brown.opacity(0.8)).lineLimit(1)
         }
         .font(.system(size: 12))
     }
 
-    private func pill(_ icon: String, tint: Color = .white, text: String, action: @escaping () -> Void) -> some View {
+    private func pill(_ icon: String, tint: Color = BaoziTheme.brown, text: String, action: @escaping () -> Void) -> some View {
         Button(action: action) { pillLabel(icon, tint: tint, text: text) }.buttonStyle(.plain)
     }
 
@@ -100,7 +100,7 @@ struct LikeHeart: View {
         Button { player.toggleLike() } label: {
             Image(systemName: player.liked ? "heart.fill" : "heart")
                 .font(.system(size: size, weight: .semibold))
-                .foregroundStyle(player.liked ? .pink : .white.opacity(0.85))
+                .foregroundStyle(player.liked ? .pink : BaoziTheme.brown.opacity(0.85))
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: size + 16, height: size + 12)
                 .contentShape(Rectangle())
@@ -117,17 +117,17 @@ struct SongActionColumn: View {
         let info = player.info
         VStack(spacing: 14) {
             Button { player.toggleLike() } label: {
-                cell(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : .white, n: info?.likeCount)
+                cell(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : BaoziTheme.brown, n: info?.likeCount)
             }
             .buttonStyle(.plain).accessibilityLabel(player.liked ? "取消收藏" : "收藏")
             Button { SongMenuCenter.shared.commentsOpen = true } label: {
-                cell("text.bubble", tint: .white, n: info?.commentCount)
+                cell("text.bubble", tint: BaoziTheme.brown, n: info?.commentCount)
             }
             .buttonStyle(.plain).accessibilityLabel("评论")
             .tourTarget(.comment)
             if let url = info?.shareURL {
                 ShareLink(item: url, subject: Text(player.title), message: Text("\(player.title) - \(player.artist)")) {
-                    cell("arrowshape.turn.up.right", tint: .white, n: info?.shareCount)
+                    cell("arrowshape.turn.up.right", tint: BaoziTheme.brown, n: info?.shareCount)
                 }
                 .buttonStyle(.plain).accessibilityLabel("分享")
             }
@@ -140,7 +140,7 @@ struct SongActionColumn: View {
             Image(systemName: icon).font(.system(size: 22, weight: .semibold)).foregroundStyle(tint)
                 .contentTransition(.symbolEffect(.replace))
             Text(n.map { $0 > 0 ? NowCapsule.short($0) : "" } ?? "")
-                .font(.system(size: 10, weight: .semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.8))
+                .font(.system(size: 10, weight: .semibold).monospacedDigit()).foregroundStyle(BaoziTheme.brown.opacity(0.8))
         }
         .frame(width: 44)
         .contentShape(Rectangle())
@@ -162,7 +162,7 @@ struct GlassGrip: View {
         Color.clear
             .frame(width: width, height: 10)
             .liquidGlass(Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.35), lineWidth: 0.6))
+            .overlay(Capsule().strokeBorder(BaoziTheme.brown.opacity(0.35), lineWidth: 0.6))
             .shadow(color: .black.opacity(0.2), radius: 3, y: 1)
     }
 }

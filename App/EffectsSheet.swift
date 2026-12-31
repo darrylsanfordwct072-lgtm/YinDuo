@@ -18,7 +18,7 @@ struct EffectsSheet: View {
             .overlay(alignment: .trailing) {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.system(size: 13, weight: .bold))
-                        .frame(width: 30, height: 30).background(Circle().fill(.white.opacity(0.12)))
+                        .frame(width: 30, height: 30).background(Circle().fill(BaoziTheme.brown.opacity(0.12)))
                 }
                 .buttonStyle(.plain).padding(.trailing, 16)
                 .accessibilityLabel("关闭")
@@ -36,7 +36,7 @@ struct EffectsSheet: View {
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationContentInteraction(.resizes)
-        .presentationBackground(.ultraThinMaterial)
+        .presentationBackground(BaoziTheme.cream)
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -66,7 +66,7 @@ struct EffectsSheet: View {
         .disabled(!QishuiTunerNode.isAvailable)
         .opacity(QishuiTunerNode.isAvailable ? 1 : 0.45)
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.white.opacity(0.08)))
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(BaoziTheme.brown.opacity(0.08)))
     }
 
     // MARK: 音质
@@ -110,8 +110,8 @@ struct EffectsSheet: View {
     private var badge: some View {
         Text("SVIP").font(.system(size: 9, weight: .heavy))
             .padding(.horizontal, 5).padding(.vertical, 2)
-            .background(RoundedRectangle(cornerRadius: 4).fill(.white.opacity(0.15)))
-            .foregroundStyle(.white.opacity(0.85))
+            .background(RoundedRectangle(cornerRadius: 4).fill(BaoziTheme.brown.opacity(0.15)))
+            .foregroundStyle(BaoziTheme.brown.opacity(0.85))
     }
 
     // MARK: 音效
@@ -139,7 +139,7 @@ struct EffectsSheet: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.28) : .white.opacity(0.07)))
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.28) : BaoziTheme.brown.opacity(0.07)))
                         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(on ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.8) : .clear, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
@@ -165,7 +165,7 @@ struct EffectsSheet: View {
                         Button { withAnimation(.easeOut(duration: 0.2)) { player.applyPreset(p) } } label: {
                             Text(p.rawValue).font(.system(size: 13, weight: .medium))
                                 .padding(.horizontal, 12).padding(.vertical, 7)
-                                .background(Capsule().fill(player.eqPreset == p.rawValue ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.35) : .white.opacity(0.08)))
+                                .background(Capsule().fill(player.eqPreset == p.rawValue ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.35) : BaoziTheme.brown.opacity(0.08)))
                         }
                         .buttonStyle(.plain)
                     }
@@ -186,7 +186,7 @@ struct EffectsSheet: View {
                 }
             }
             .padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.white.opacity(0.06)))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(BaoziTheme.brown.opacity(0.06)))
         }
     }
 }
@@ -199,10 +199,10 @@ struct BandSlider: View {
             let h = g.size.height
             let y = CGFloat(1 - (value + 12) / 24) * h
             ZStack(alignment: .top) {
-                Capsule().fill(.white.opacity(0.15)).frame(width: 3)
-                Rectangle().fill(.white.opacity(0.25)).frame(width: 10, height: 1).offset(y: h / 2)
+                Capsule().fill(BaoziTheme.brown.opacity(0.15)).frame(width: 3)
+                Rectangle().fill(BaoziTheme.brown.opacity(0.25)).frame(width: 10, height: 1).offset(y: h / 2)
                 Capsule().fill(Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.8)).frame(width: 3, height: abs(y - h / 2)).offset(y: min(y, h / 2))
-                Circle().fill(.white).frame(width: 16, height: 16).shadow(radius: 2).offset(y: y - 8)
+                Circle().fill(BaoziTheme.brown).frame(width: 16, height: 16).shadow(radius: 2).offset(y: y - 8)
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())

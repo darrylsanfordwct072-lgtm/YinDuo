@@ -13,7 +13,7 @@ struct PlayQueueEntryRow: View {
     var body: some View {
         Button(action: open) {
             HStack(spacing: 12) {
-                Image(systemName: "list.bullet.below.rectangle").foregroundStyle(.cyan).frame(width: 24)
+                Image(systemName: "list.bullet.below.rectangle").foregroundStyle(BaoziTheme.pink).frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("待播清单").foregroundStyle(.primary)
                     Text(summary).font(.caption).foregroundStyle(.secondary).lineLimit(1)
