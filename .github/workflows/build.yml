@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-14, macos-15, macos-26]
+        os: [macos-15-intel, macos-26-intel, macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -30,32 +30,49 @@ jobs:
           xcodebuild -version
           uname -m
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen (prebuilt)
+        run: |
+          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
+          ls -R /tmp/xcodegen-dist | head -n 50
+          if [ -f /tmp/xcodegen-dist/xcodegen/install.sh ]; then
+            (cd /tmp/xcodegen-dist/xcodegen && ./install.sh)
+          fi
+          which xcodegen || export PATH="/tmp/xcodegen-dist/xcodegen/bin:$PATH"
+          echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+          xcodegen --version || /tmp/xcodegen-dist/xcodegen/bin/xcodegen --version
 
       - name: Generate Xcode project
         run: ./scripts/gen-project.sh
 
-      - name: Build for iOS (unsigned)
+      - name: Build for iOS (unsigned, Debug)
         run: |
           set -o pipefail
           xcodebuild \
             -project YinDuo.xcodeproj \
             -scheme YinDuo \
-            -configuration Release \
+            -configuration Debug \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            SWIFT_OPTIMIZATION_LEVEL=-Onone \
+            SWIFT_COMPILATION_MODE=singlefile \
+            GCC_OPTIMIZATION_LEVEL=0 \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY='' \
             DEVELOPMENT_TEAM='' \
-            build
+            build 2>&1 | tee build.log
+
+      - name: Show errors on failure
+        if: failure()
+        run: grep -E "error:|BUILD FAILED" build.log | head -n 100 || true
 
       - name: Package IPA
         run: |
-          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          APP_PATH=$(find build/Build/Products/Debug-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
           echo "App: $APP_PATH"
           test -n "$APP_PATH"
           rm -rf Payload YinDuo.ipa
