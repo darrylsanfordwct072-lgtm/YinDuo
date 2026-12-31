@@ -77,7 +77,7 @@ struct MacUpdateAction: View {
         case .installing:
             note("正在更新，马上重新打开…")
         case .ready:
-            note("已经下好，重启音多就能用上。正在放的歌会停一下。")
+            note("已经下好，重启包子就能用上。正在放的歌会停一下。")
             button("重启更新", id: "about.restartUpdate") { mac.install() }
         case .failed(let m):
             note(m)
@@ -110,7 +110,7 @@ struct MacUpdateHost: ViewModifier {
         content
             .sheet(item: $mac.popup) { r in
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("音多 \(r.version) 已经下好").font(.system(size: 22, weight: .bold))
+                    Text("包子 \(r.version) 已经下好").font(.system(size: 22, weight: .bold))
                     ScrollView { Text(r.notes).font(.system(size: 15)).foregroundStyle(.white.opacity(0.8)).frame(maxWidth: .infinity, alignment: .leading) }
                     Text("登录和设置都会保留，正在放的歌会停一下。").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
                     HStack(spacing: 12) {

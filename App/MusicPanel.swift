@@ -83,7 +83,7 @@ struct SectionHeader: View {
             Text(title).font(.system(size: 17, weight: .bold))
             Spacer()
             if let action, let onAction {
-                Button(action, action: onAction).font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan)
+                Button(action, action: onAction).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
             }
         }
         .padding(.top, 16).padding(.bottom, 8)

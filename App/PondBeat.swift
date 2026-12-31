@@ -362,7 +362,7 @@ enum PondBeatDemo {
         DispatchQueue.global(qos: .userInitiated).async {
             guard let url = try? makeWAV() else { return }
             DispatchQueue.main.async {
-                player.load(NowSong(title: "节拍演示", artist: "音多", coverURL: nil, audio: url, lrc: ""))
+                player.load(NowSong(title: "节拍演示", artist: "包子", coverURL: nil, audio: url, lrc: ""))
             }
         }
     }

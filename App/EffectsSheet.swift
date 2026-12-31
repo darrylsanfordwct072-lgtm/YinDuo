@@ -46,7 +46,7 @@ struct EffectsSheet: View {
             VStack(spacing: 5) {
                 Text(title).font(.system(size: 17, weight: tab == i ? .semibold : .regular))
                     .foregroundStyle(tab == i ? .primary : .secondary)
-                Capsule().fill(tab == i ? Color.cyan : .clear).frame(width: 16, height: 3)
+                Capsule().fill(tab == i ? Color(red: 1.0, green: 0.56, blue: 0.42) : .clear).frame(width: 16, height: 3)
             }
             .padding(.horizontal, 14).padding(.vertical, 6)
             .contentShape(Rectangle())
@@ -62,7 +62,7 @@ struct EffectsSheet: View {
                     .font(.system(size: 12)).foregroundStyle(.secondary)
             }
         }
-        .tint(.cyan)
+        .tint(Color(red: 1.0, green: 0.56, blue: 0.42))
         .disabled(!QishuiTunerNode.isAvailable)
         .opacity(QishuiTunerNode.isAvailable ? 1 : 0.45)
         .padding(14)
@@ -99,7 +99,7 @@ struct EffectsSheet: View {
                     Text(subtitle).font(.system(size: 12)).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if gear == key { Image(systemName: "checkmark.circle.fill").foregroundStyle(.cyan) }
+                if gear == key { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42)) }
             }
             .padding(.vertical, 11)
             .contentShape(Rectangle())
@@ -139,8 +139,8 @@ struct EffectsSheet: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Color.cyan.opacity(0.28) : .white.opacity(0.07)))
-                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(on ? Color.cyan.opacity(0.8) : .clear, lineWidth: 1))
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.28) : .white.opacity(0.07)))
+                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(on ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.8) : .clear, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
                 }
@@ -165,7 +165,7 @@ struct EffectsSheet: View {
                         Button { withAnimation(.easeOut(duration: 0.2)) { player.applyPreset(p) } } label: {
                             Text(p.rawValue).font(.system(size: 13, weight: .medium))
                                 .padding(.horizontal, 12).padding(.vertical, 7)
-                                .background(Capsule().fill(player.eqPreset == p.rawValue ? .cyan.opacity(0.35) : .white.opacity(0.08)))
+                                .background(Capsule().fill(player.eqPreset == p.rawValue ? Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.35) : .white.opacity(0.08)))
                         }
                         .buttonStyle(.plain)
                     }
@@ -201,7 +201,7 @@ struct BandSlider: View {
             ZStack(alignment: .top) {
                 Capsule().fill(.white.opacity(0.15)).frame(width: 3)
                 Rectangle().fill(.white.opacity(0.25)).frame(width: 10, height: 1).offset(y: h / 2)
-                Capsule().fill(.cyan.opacity(0.8)).frame(width: 3, height: abs(y - h / 2)).offset(y: min(y, h / 2))
+                Capsule().fill(Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.8)).frame(width: 3, height: abs(y - h / 2)).offset(y: min(y, h / 2))
                 Circle().fill(.white).frame(width: 16, height: 16).shadow(radius: 2).offset(y: y - 8)
             }
             .frame(maxWidth: .infinity)

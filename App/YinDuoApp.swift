@@ -12,7 +12,7 @@ struct YinDuoApp: App {
         if !d.bool(forKey: "lyricHaloOffMigrated") { d.set(false, forKey: "lyricHalo"); d.set(true, forKey: "lyricHaloOffMigrated") }
     }
     var body: some Scene {
-        WindowGroup { YinDuoRoot().preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
+        WindowGroup { YinDuoRoot().tint(Color(red: 1.0, green: 0.56, blue: 0.42)).preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
     }
 }
 
@@ -59,7 +59,7 @@ struct YinDuoRoot: View {
             let lm: LyricMode = layout.horizontalFold && lyricMode != .off ? .lid : lyricMode
             let band = layout.lyricBand(mode: lm)
             ZStack(alignment: .topLeading) {
-                Color.black
+                Color(red: 0.16, green: 0.10, blue: 0.07)
                 // 睡眠：歌词、上半屏、底栏都不画（连带它们的 TimelineView 一起停），只留鱼池 + 睡眠层
                 let awake = !sleep.active
                 // 左右半折叠（横屏，折痕竖着）：左半屏放外屏那套听歌页，右半屏鱼池
