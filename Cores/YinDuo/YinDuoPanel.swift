@@ -142,14 +142,14 @@ struct SongRow: View {
             CoverThumb(url: song.coverURL, size: 46)
             VStack(alignment: .leading, spacing: 3) {
                 Text(song.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    .foregroundStyle(playing ? .cyan : .white)
+                    .foregroundStyle(playing ? Color(red: 1.0, green: 0.56, blue: 0.42) : .white)
                 Text(song.album.isEmpty ? song.artist : "\(song.artist) · \(song.album)")
                     .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                 AggOfflineNote(state: state)
                 DownloadNoteLine(song: song)
             }
             Spacer(minLength: 6)
-            if playing { Image(systemName: "waveform").foregroundStyle(.cyan).symbolEffect(.variableColor.iterative) }
+            if playing { Image(systemName: "waveform").foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42)).symbolEffect(.variableColor.iterative) }
             DownloadBadge(song: song)
             PlatformDots(lit: [Platform(rawValue: song.provider) ?? .qishui])
         }
@@ -171,7 +171,7 @@ struct AggOfflineNote: View {
                 Text(note).lineLimit(1)
             }
             .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(state.isGrey ? Color.orange : state.isLocalOnly ? Color.white.opacity(0.5) : Color.cyan.opacity(0.85))
+            .foregroundStyle(state.isGrey ? Color.orange : state.isLocalOnly ? Color.white.opacity(0.5) : Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.85))
             .accessibilityIdentifier("aggOfflineNote")
         }
     }
@@ -181,10 +181,10 @@ struct LoginPrompt: View {
     let go: () -> Void
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "qrcode.viewfinder").font(.system(size: 40)).foregroundStyle(.cyan)
+            Image(systemName: "qrcode.viewfinder").font(.system(size: 40)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
             Text("先登录汽水音乐").font(.headline)
             Text("登录后才能拿推荐、搜歌和整曲播放").font(.footnote).foregroundStyle(.white.opacity(0.6))
-            Button("去扫码登录", action: go).buttonStyle(.borderedProminent).tint(.cyan)
+            Button("去扫码登录", action: go).buttonStyle(.borderedProminent).tint(Color(red: 1.0, green: 0.56, blue: 0.42))
         }
         .frame(maxWidth: .infinity).padding(.vertical, 40)
     }

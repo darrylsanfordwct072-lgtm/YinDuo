@@ -66,7 +66,7 @@ enum CoreSlots {
     static let supportedPlatforms = "汽水 · 网易云 · QQ · 酷狗 · 波点"
     static func diag(_ s: String) {}
     static let showPersonalLinks = true
-    static let aboutDisclaimer = "音多只调用各平台官方网页接口，播放的都是平台给的普通文件，不破解任何加密格式。歌曲版权归各平台及权利人所有。"
+    static let aboutDisclaimer = "包子只调用各平台官方网页接口，播放的都是平台给的普通文件，不破解任何加密格式。歌曲版权归各平台及权利人所有。"
 
     /// 反馈日志脱敏用：各平台账号昵称。
     static func accountNicknames() -> [String] { YDAggCore.allPlatforms.compactMap { YDAggCore.shared.nickname($0) } }
