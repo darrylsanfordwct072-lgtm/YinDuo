@@ -52,7 +52,7 @@ struct AggPlatformLabel: View {
             Circle().fill(PlatformBrand.color(platform)).frame(width: 8, height: 8)
             Text(Platform(rawValue: platform)?.name ?? platform)
                 .font(.system(size: 14, weight: selected ? .bold : .medium))
-                .foregroundStyle(selected ? .white : .white.opacity(0.6))
+                .foregroundStyle(selected ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.6))
         }
     }
 }
@@ -62,10 +62,10 @@ struct AggLoginHint: View {
     let go: () -> Void
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "qrcode.viewfinder").font(.system(size: 40)).foregroundStyle(.cyan)
+            Image(systemName: "qrcode.viewfinder").font(.system(size: 40)).foregroundStyle(BaoziTheme.pink)
             Text("先登录任一音乐平台").font(.headline)
-            Text("汽水 / 网易云 / QQ / 酷狗 / 波点，登录哪家聚合哪家").font(.footnote).foregroundStyle(.white.opacity(0.6))
-            Button("去「我的」登录", action: go).buttonStyle(.borderedProminent).tint(.cyan)
+            Text("汽水 / 网易云 / QQ / 酷狗 / 波点，登录哪家聚合哪家").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
+            Button("去「我的」登录", action: go).buttonStyle(.borderedProminent).tint(BaoziTheme.pink)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 40)
     }

@@ -60,7 +60,7 @@ struct AggModeGrid: View {
                             Text(expanded ? "收起" : "展开全部 \(cards.count) 个").font(.system(size: 12.5, weight: .semibold))
                             Image(systemName: expanded ? "chevron.up" : "chevron.down").font(.system(size: 10, weight: .bold))
                         }
-                        .foregroundStyle(.cyan).frame(maxWidth: .infinity).padding(.top, 10)
+                        .foregroundStyle(BaoziTheme.pink).frame(maxWidth: .infinity).padding(.top, 10)
                     }
                     .buttonStyle(.plain)
                 }
@@ -90,7 +90,7 @@ private struct AggModeCardView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.title).font(.system(size: 15, weight: .heavy)).lineLimit(1)
                 if let d = card.desc, !d.isEmpty {
-                    Text(d).font(.system(size: 11)).foregroundStyle(.white.opacity(0.75)).lineLimit(1)
+                    Text(d).font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.75)).lineLimit(1)
                 }
             }
             .padding(10)
@@ -159,7 +159,7 @@ struct AggFusionSongs: View {
                     Button { play(0) } label: {
                         Label("播放", systemImage: "play.fill").font(.system(size: 12.5, weight: .bold))
                             .padding(.horizontal, 12).frame(height: 28)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.3))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.3))
                     }
                     .buttonStyle(.plain)
                 }
@@ -172,7 +172,7 @@ struct AggFusionSongs: View {
                 if songs.count > 8 {
                     Button { withAnimation(.snappy) { expanded.toggle() } } label: {
                         Text(expanded ? "收起" : "再看 \(min(songs.count, 40) - 8) 首").font(.system(size: 12.5, weight: .semibold))
-                            .foregroundStyle(.cyan).frame(maxWidth: .infinity).padding(.top, 6)
+                            .foregroundStyle(BaoziTheme.pink).frame(maxWidth: .infinity).padding(.top, 6)
                     }
                     .buttonStyle(.plain)
                 }

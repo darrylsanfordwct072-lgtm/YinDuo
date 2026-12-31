@@ -37,7 +37,7 @@ enum AggTodayModule: String, CaseIterable, Identifiable {
         case .modes: .purple
         case .hot: .orange
         case .charts: .pink
-        case .songs: .cyan
+        case .songs: BaoziTheme.pink
         }
     }
 }
@@ -74,7 +74,7 @@ struct AggTodayTiles<Content: View>: View {
             m.tint.opacity(0.12)
                 .frame(maxWidth: .infinity).frame(height: Self.tileH)
                 .overlay(alignment: .topTrailing) { coverStrip(m) }
-                .overlay { LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .top, endPoint: .bottom) }
+                .overlay { LinearGradient(colors: [.clear, BaoziTheme.cream.opacity(0.88)], startPoint: .top, endPoint: .bottom) }
                 .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
@@ -82,9 +82,9 @@ struct AggTodayTiles<Content: View>: View {
                         Text(m.title).font(.system(size: 17, weight: .heavy)).lineLimit(1)
                         Spacer(minLength: 4)
                         Image(systemName: on ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.6))
+                            .font(.system(size: 11, weight: .bold)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     }
-                    Text(subtitle(m)).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.65)).lineLimit(1)
+                    Text(subtitle(m)).font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.65)).lineLimit(1)
                 }
                 .padding(14)
                 }
@@ -127,7 +127,7 @@ struct AggTodayTiles<Content: View>: View {
                 Spacer()
                 Button { withAnimation(Self.spring) { open = nil } } label: {
                     Label("收起", systemImage: "chevron.up").font(.system(size: 12.5, weight: .semibold))
-                        .foregroundStyle(.cyan)
+                        .foregroundStyle(BaoziTheme.pink)
                 }
                 .buttonStyle(.plain)
             }
@@ -135,7 +135,7 @@ struct AggTodayTiles<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(BaoziTheme.brown.opacity(0.05), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         // 从卡片底边往下抽出来：上沿固定，遮罩由 0 拉到全高
         .transition(.modifier(active: UnfoldDown(p: 0), identity: UnfoldDown(p: 1)))
     }

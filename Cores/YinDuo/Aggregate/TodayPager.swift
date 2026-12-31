@@ -192,7 +192,7 @@ struct TodayPager: View {
                     Image(systemName: item.icon).font(.system(size: 24, weight: .bold)).foregroundStyle(item.tint)
                 }
                 if busy == item.id {
-                    Circle().fill(.black.opacity(0.4)); ProgressView().tint(.white)
+                    Circle().fill(.black.opacity(0.4)); ProgressView().tint(BaoziTheme.brown)
                 }
             }
             .frame(width: side, height: side)
@@ -207,16 +207,16 @@ struct TodayPager: View {
                 HStack(spacing: 5) {
                     if current { PlayingBars(on: player.isPlaying).frame(width: 12, height: 10) }
                     Text(current ? (player.current.map { "\($0.title) · \($0.artist)" } ?? "正在播放") : item.caption)
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(current ? 0.9 : 0.6)).lineLimit(1)
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(current ? 0.9 : 0.6)).lineLimit(1)
                 }
             }
             // 有横排歌就限宽让给歌；没有（听歌模式 / 歌单要点开才拉）就整行给标题，不截断
             .frame(minWidth: 120, maxWidth: peek.isEmpty ? .infinity : 220, alignment: .leading)
             if !peek.isEmpty {
-                Rectangle().fill(.white.opacity(0.15)).frame(width: 1, height: side * 0.6)
+                Rectangle().fill(BaoziTheme.brown.opacity(0.15)).frame(width: 1, height: side * 0.6)
                 GeometryReader { g in
                 HStack(spacing: 10) {
-                    Text(current ? "接下来" : "歌单里").font(.system(size: 10, weight: .semibold)).foregroundStyle(.white.opacity(0.45))
+                    Text(current ? "接下来" : "歌单里").font(.system(size: 10, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                         .fixedSize()
                     // 放得下几首放几首，每首歌名至少露 6~7 个字，不挤成「别…」
                     ForEach(peek.prefix(max(1, Int((g.size.width - 40) / 166))), id: \.offset) { n, s in
@@ -225,7 +225,7 @@ struct TodayPager: View {
                                 CoverThumb(url: s.coverURL, size: 36, cornerRadius: 8)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(s.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-                                    Text(s.artist).font(.system(size: 10)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                                    Text(s.artist).font(.system(size: 10)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                                 }
                                 .frame(width: 113, alignment: .leading)
                             }
@@ -246,7 +246,7 @@ struct TodayPager: View {
         .contentShape(Rectangle())
         // 点卡片别处不放歌（滑卡时手停一下不会误换歌）；只有登录卡点哪都去登录
         .onTapGesture { if item.id == "login" { onOpen() } }
-        .foregroundStyle(.white)
+        .foregroundStyle(BaoziTheme.brown)
     }
 
     /// 横排要露的几首：正在放的那张 = 队列接下来；有现成歌的卡 = 前几首。
@@ -273,7 +273,7 @@ struct TodayPager: View {
     private func counter(_ count: Int, at i: Int) -> some View {
         Text("\(i + 1)/\(count)")
             .font(.system(size: 10, weight: .semibold).monospacedDigit())
-            .foregroundStyle(.white.opacity(0.5))
+            .foregroundStyle(BaoziTheme.brown.opacity(0.5))
             .opacity(count > 1 ? 1 : 0)
             .allowsHitTesting(false)
     }
@@ -343,7 +343,7 @@ struct TodayPager: View {
         VStack(spacing: 0) {
             HStack {
                 Text("今天").font(.system(size: 15, weight: .bold))
-                Text("\(list.count) 张").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                Text("\(list.count) 张").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 Spacer()
             }
             .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 6)
@@ -371,14 +371,14 @@ struct TodayPager: View {
                                     HStack(spacing: 4) {
                                         if cur { PlayingBars(on: player.isPlaying).frame(width: 10, height: 8) }
                                         Text(cur ? "正在播放" : item.caption).font(.system(size: 11))
-                                            .foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                                            .foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                                     }
                                 }
                                 Spacer(minLength: 0)
                             }
                             .padding(6)
                             .background(RoundedRectangle(cornerRadius: 28, style: .continuous)
-                                .fill(.white.opacity(k == i ? 0.16 : 0.06)))
+                                .fill(BaoziTheme.brown.opacity(k == i ? 0.16 : 0.06)))
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -387,7 +387,7 @@ struct TodayPager: View {
                 .padding(.horizontal, 12).padding(.bottom, 8)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(BaoziTheme.brown)
     }
 
     private func tap(_ item: Item) {
@@ -409,7 +409,7 @@ struct PlayingBars: View {
             let t = tl.date.timeIntervalSinceReferenceDate
             HStack(alignment: .bottom, spacing: 2) {
                 ForEach(0..<3, id: \.self) { k in
-                    Capsule().fill(.white.opacity(0.9))
+                    Capsule().fill(BaoziTheme.brown.opacity(0.9))
                         .frame(width: 2.5, height: on ? 3 + 7 * abs(sin(t * 5 + Double(k) * 1.3)) : 4)
                 }
             }

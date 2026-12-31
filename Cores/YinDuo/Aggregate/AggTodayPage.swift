@@ -162,7 +162,7 @@ struct AggTodayPage: View {
                     }
                     Text("未登录 ›").font(.system(size: 11.5))
                 }
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(BaoziTheme.brown.opacity(0.4))
             }
             .buttonStyle(.plain).padding(.top, 24)
         }
@@ -184,7 +184,7 @@ private struct AggTodayFusion: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(name).font(.system(size: 24, weight: .heavy))
-                    Text(subtitle).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+                    Text(subtitle).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                     HStack(spacing: 10) {
                         ForEach(blocks) { b in
                             HStack(spacing: 3) {
@@ -202,21 +202,21 @@ private struct AggTodayFusion: View {
                     Image(systemName: playing ? "waveform" : "play.fill")
                         .font(.system(size: 24, weight: .bold))
                         .frame(width: 62, height: 62)
-                        .liquidGlass(Circle(), interactive: true, tint: .cyan.opacity(0.45))
+                        .liquidGlass(Circle(), interactive: true, tint: BaoziTheme.pink.opacity(0.45))
                 }
                 .buttonStyle(.plain).disabled(songs.isEmpty)
             }
             if !songs.isEmpty {
-                Divider().overlay(.white.opacity(0.12))
-                Text("前几首").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.5))
+                Divider().overlay(BaoziTheme.brown.opacity(0.12))
+                Text("前几首").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 VStack(spacing: 8) {
                     ForEach(Array(songs.prefix(columns >= 2 ? 6 : 4).enumerated()), id: \.element.id) { i, s in
                         Button { play(i) } label: {
                             HStack(spacing: 10) {
                                 CoverThumb(url: s.coverURL, size: 30)
                                 Text(s.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                                    .foregroundStyle(player.current?.id == s.id ? .cyan : .white)
-                                Text(s.artist).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                                    .foregroundStyle(player.current?.id == s.id ? BaoziTheme.pink : BaoziTheme.brown)
+                                Text(s.artist).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                                 Spacer(minLength: 6)
                                 Circle().fill(PlatformBrand.color(s.provider)).frame(width: 6, height: 6)
                             }
@@ -227,7 +227,7 @@ private struct AggTodayFusion: View {
                 }
             } else if blocks.contains(where: \.isLoading) {
                 HStack(spacing: 8) { ProgressView().controlSize(.small); Text("正在拉各家日推…").font(.system(size: 13)) }
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.6))
             }
         }
         .padding(18)
@@ -279,7 +279,7 @@ private struct AggTodayBlockView: View {
             if let error = block.error { failure(error) }
             if block.isEmpty, block.isLoading {
                 HStack(spacing: 8) { ProgressView().controlSize(.small); Text("加载中…").font(.system(size: 13)) }
-                    .foregroundStyle(.white.opacity(0.6)).padding(.vertical, 12)
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.vertical, 12)
             }
             if !block.daily.isEmpty { dailyRow }
             if !block.radars.isEmpty || !block.scenes.isEmpty { radarRow }
@@ -300,7 +300,7 @@ private struct AggTodayBlockView: View {
             Circle().fill(PlatformBrand.color(block.platform)).frame(width: 10, height: 10)
             Text(block.name).font(.system(size: 19, weight: .heavy))
             if let nick = block.nickname, nick != block.name {
-                Text(nick).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+                Text(nick).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).lineLimit(1)
             }
             Spacer()
             if block.isLoading { ProgressView().controlSize(.small) }
@@ -310,7 +310,7 @@ private struct AggTodayBlockView: View {
     private func failure(_ error: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-            Text(error).font(.system(size: 12)).foregroundStyle(.white.opacity(0.7)).lineLimit(3)
+            Text(error).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.7)).lineLimit(3)
             Spacer(minLength: 6)
             Button {
                 retrying = true
@@ -323,7 +323,7 @@ private struct AggTodayBlockView: View {
             .buttonStyle(.plain).disabled(retrying)
         }
         .padding(12)
-        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(BaoziTheme.brown.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .padding(.top, 8)
     }
 
@@ -336,7 +336,7 @@ private struct AggTodayBlockView: View {
                     Button { playDaily(0) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             ZStack(alignment: .bottomLeading) {
-                                LinearGradient(colors: [PlatformBrand.color(block.platform).opacity(0.85), .black.opacity(0.55)],
+                                LinearGradient(colors: [PlatformBrand.color(block.platform).opacity(0.55), BaoziTheme.cream.opacity(0.9)],
                                                startPoint: .topLeading, endPoint: .bottomTrailing)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Image(systemName: "play.fill").font(.system(size: 22, weight: .bold))
@@ -383,7 +383,7 @@ private struct AggTodayBlockView: View {
                                     Text(s.title).font(.system(size: 14, weight: .semibold))
                                 }
                                 .padding(.horizontal, 16).frame(height: 38)
-                                .liquidGlass(Capsule(), interactive: true, tint: player.sourceName == s.title ? .cyan.opacity(0.35) : nil)
+                                .liquidGlass(Capsule(), interactive: true, tint: player.sourceName == s.title ? BaoziTheme.pink.opacity(0.35) : nil)
                             }
                             .buttonStyle(.plain)
                         }
@@ -431,7 +431,7 @@ struct AggTodaySubhead: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(title).font(.system(size: 15, weight: .bold))
-            if let detail { Text(detail).font(.system(size: 12)).foregroundStyle(.white.opacity(0.45)) }
+            if let detail { Text(detail).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.45)) }
             Spacer()
         }
         .padding(.top, 14).padding(.bottom, 8)
@@ -446,13 +446,13 @@ private struct AggTodaySongCard: View {
             CoverThumb(url: song.coverURL, size: 104)
                 .overlay(alignment: .bottomTrailing) {
                     if playing {
-                        Image(systemName: "waveform").font(.system(size: 13, weight: .bold)).foregroundStyle(.cyan)
+                        Image(systemName: "waveform").font(.system(size: 13, weight: .bold)).foregroundStyle(BaoziTheme.pink)
                             .padding(6).background(.black.opacity(0.45), in: Circle()).padding(6)
                     }
                 }
             Text(song.title).font(.system(size: 12.5, weight: .semibold)).lineLimit(1)
-                .foregroundStyle(playing ? .cyan : .white)
-            Text(song.artist).font(.system(size: 11)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                .foregroundStyle(playing ? BaoziTheme.pink : BaoziTheme.brown)
+            Text(song.artist).font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
         }
         .frame(width: 104, alignment: .leading)
     }
@@ -473,7 +473,7 @@ private struct AggTodayListCard: View {
                 }
             Text(list.name).font(.system(size: 12.5, weight: .medium)).lineLimit(2)
             if let caption = list.caption, !caption.isEmpty {
-                Text(caption).font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.45)).lineLimit(1)
+                Text(caption).font(.system(size: 10.5)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).lineLimit(1)
             }
         }
         .frame(width: 104, alignment: .leading)
@@ -496,12 +496,12 @@ struct AggTodayListDetail: View {
                     Text(list.name).font(.system(size: 20, weight: .heavy)).lineLimit(2)
                     HStack(spacing: 6) {
                         AggPlatformLabel(platform: list.platform)
-                        if !songs.isEmpty { Text("· \(songs.count) 首").font(.caption).foregroundStyle(.white.opacity(0.6)) }
+                        if !songs.isEmpty { Text("· \(songs.count) 首").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
                     }
                     Button { player.playList(songs, start: 0, name: list.name); played() } label: {
                         Label("全部播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                             .padding(.horizontal, 16).frame(height: 38)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                     }
                     .buttonStyle(.plain).disabled(songs.isEmpty)
                 }
@@ -509,7 +509,7 @@ struct AggTodayListDetail: View {
             .padding(.vertical, 8)
             if songs.isEmpty {
                 HStack(spacing: 10) {
-                    Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6))
+                    Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     if status.hasPrefix("加载失败") { Button("重试") { Task { await load() } }.font(.footnote.bold()) }
                 }
                 .padding(.top, 12)

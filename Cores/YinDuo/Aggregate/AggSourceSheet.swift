@@ -266,17 +266,17 @@ struct AggSourceEntry: View {
 
     private var sourceLabel: some View {
         HStack(spacing: 6) {
-            Text("当前来源").foregroundStyle(.white.opacity(0.5))
+            Text("当前来源").foregroundStyle(BaoziTheme.brown.opacity(0.5))
             if let song = player.current?.yd {
                 let p = agg.platform(of: song)
                 Circle().fill(PlatformBrand.color(p)).frame(width: 7, height: 7)
-                Text(AggSourceText.short(p)).foregroundStyle(.white.opacity(0.9))
-                if let q = AggSourceText.tier(player.qualityLabel) { Text("· \(q)").foregroundStyle(.white.opacity(0.9)) }
-                if agg.manual[song.id] != nil { Text("手动").font(.system(size: 10, weight: .bold)).foregroundStyle(.cyan) }
+                Text(AggSourceText.short(p)).foregroundStyle(BaoziTheme.brown.opacity(0.9))
+                if let q = AggSourceText.tier(player.qualityLabel) { Text("· \(q)").foregroundStyle(BaoziTheme.brown.opacity(0.9)) }
+                if agg.manual[song.id] != nil { Text("手动").font(.system(size: 10, weight: .bold)).foregroundStyle(BaoziTheme.pink) }
             } else {
-                Text("—").foregroundStyle(.white.opacity(0.6))
+                Text("—").foregroundStyle(BaoziTheme.brown.opacity(0.6))
             }
-            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.5))
+            Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
         }
         .lineLimit(1)
         .contentShape(Rectangle())
@@ -291,12 +291,12 @@ struct AggSourceEntry: View {
             } label: {
                 HStack(spacing: 4) {
                     if c.syncing > 0 {
-                        ProgressView().controlSize(.mini).tint(.white)
-                        Text("同步中 \(c.ok)/\(c.ok + c.failed + c.syncing + c.missing)").foregroundStyle(.white.opacity(0.7))
+                        ProgressView().controlSize(.mini).tint(BaoziTheme.brown)
+                        Text("同步中 \(c.ok)/\(c.ok + c.failed + c.syncing + c.missing)").foregroundStyle(BaoziTheme.brown.opacity(0.7))
                     } else {
-                        Image(systemName: liked ? "heart.fill" : "heart.slash").foregroundStyle(liked ? .pink : .white.opacity(0.6))
+                        Image(systemName: liked ? "heart.fill" : "heart.slash").foregroundStyle(liked ? .pink : BaoziTheme.brown.opacity(0.6))
                         Text(YDAggSource.likeSummary(ok: c.ok, failed: c.failed, missing: c.missing, liked: liked))
-                            .foregroundStyle(c.failed > 0 ? .red : .white.opacity(0.75))
+                            .foregroundStyle(c.failed > 0 ? .red : BaoziTheme.brown.opacity(0.75))
                         if c.failed > 0 { Text("重试").fontWeight(.semibold).foregroundStyle(.red) }
                     }
                 }
@@ -336,8 +336,8 @@ struct AggSourceSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(.ultraThinMaterial)
-        .preferredColorScheme(.dark)
+        .presentationBackground(BaoziTheme.cream)
+        .preferredColorScheme(.light)
         .task(id: player.current?.id) { if let s = player.current?.yd { source.probe(s) } }
     }
 
@@ -353,7 +353,7 @@ struct AggSourceSheet: View {
                 Spacer()
                 if agg.manual[song.id] != nil {
                     Button("恢复自动") { agg.restoreAuto(player: player) }
-                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(.cyan)
+                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
                 }
             }
             .padding(.bottom, 4)
@@ -367,7 +367,7 @@ struct AggSourceSheet: View {
                     } else {
                         pendingRow(p)
                     }
-                    if i < all.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 34) }
+                    if i < all.count - 1 { Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 34) }
                 }
             }
             .liquidGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -392,14 +392,14 @@ struct AggSourceSheet: View {
             if v.playable {
                 Text(YDAggSource.label(tier)).font(.system(size: 11, weight: .bold))
                     .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(tier >= 4 ? Color.yellow.opacity(0.25) : tier == 3 ? Color.cyan.opacity(0.22) : .white.opacity(0.12)))
+                    .background(Capsule().fill(tier >= 4 ? Color.yellow.opacity(0.25) : tier == 3 ? BaoziTheme.pink.opacity(0.22) : BaoziTheme.brown.opacity(0.12)))
                 if isBest { Text("最高").font(.system(size: 10, weight: .bold)).foregroundStyle(.secondary) }
             } else {
                 Text(v.reason ?? "放不了").font(.system(size: 12)).foregroundStyle(.red.opacity(0.85)).lineLimit(1)
             }
             Spacer(minLength: 6)
             if using {
-                Label("正在用", systemImage: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(.cyan)
+                Label("正在用", systemImage: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(BaoziTheme.pink)
             } else if v.playable {
                 Button { agg.switchTo(v.platform, player: player) } label: {
                     Text("切换").font(.system(size: 13, weight: .semibold)).padding(.horizontal, 14).frame(height: 30)
@@ -455,7 +455,7 @@ struct AggSourceSheet: View {
                     let ps = core.order.filter { states[$0] != nil }
                     ForEach(Array(ps.enumerated()), id: \.element) { i, p in
                         likeRow(song, p, states[p] ?? .syncing, liked: liked)
-                        if i < ps.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 34) }
+                        if i < ps.count - 1 { Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 34) }
                     }
                 }
                 .liquidGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))

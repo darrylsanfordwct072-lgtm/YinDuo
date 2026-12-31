@@ -173,14 +173,14 @@ struct AggTasteExportRow: View {
     var body: some View {
         Button { open = true } label: {
             HStack(spacing: 10) {
-                Image(systemName: "square.and.arrow.up.on.square.fill").foregroundStyle(.cyan)
+                Image(systemName: "square.and.arrow.up.on.square.fill").foregroundStyle(BaoziTheme.pink)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("导出歌单给池音").font(.system(size: 15, weight: .semibold))
                     Text("勾选要带走的：我的歌单、融合推荐、各平台推荐、排行榜（只有歌名歌手）")
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(2)
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(2)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.35))
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.35))
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -188,7 +188,7 @@ struct AggTasteExportRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("tasteSyncButton")
-        .sheet(isPresented: $open) { AggTasteExportSheet().preferredColorScheme(.dark) }
+        .sheet(isPresented: $open) { AggTasteExportSheet().preferredColorScheme(.light) }
     }
 }
 
@@ -210,7 +210,7 @@ struct AggTasteExportSheet: View {
     @State private var exporting = false
     @State private var exportError: String?
 
-    private static let tints: [Color] = [.cyan, .pink, .orange, .green, .purple, .yellow, .mint, .indigo]
+    private static let tints: [Color] = [BaoziTheme.pink, .pink, .orange, .green, .purple, .yellow, .mint, .indigo]
 
     /// 融合永远第一；其后按平台出现顺序。平台内小分类顺序：我的喜欢 → 歌单 → 专辑 → 推荐 → 榜
     private var buckets: [ExportBucket] {
@@ -218,7 +218,7 @@ struct AggTasteExportSheet: View {
         var out: [ExportBucket] = []
         let fusion = ex.items.filter { $0.platform.isEmpty }
         if !fusion.isEmpty {
-            out.append(.init(id: "fusion", title: "融合", subtitle: "各家合并：融合日推、热歌合榜", symbol: "sparkles", tint: .cyan, items: fusion))
+            out.append(.init(id: "fusion", title: "融合", subtitle: "各家合并：融合日推、热歌合榜", symbol: "sparkles", tint: BaoziTheme.pink, items: fusion))
         }
         var order: [String] = []
         for it in ex.items where !it.platform.isEmpty && !order.contains(it.platform) { order.append(it.platform) }
@@ -260,13 +260,13 @@ struct AggTasteExportSheet: View {
                 if open != nil, ex.phase == .choosing {
                     Button { withAnimation(.snappy) { open = nil } } label: {
                         Label("返回", systemImage: "chevron.left").font(.system(size: 15, weight: .semibold))
-                    }.tint(.cyan)
+                    }.tint(BaoziTheme.pink)
                 } else {
                     Text("导出歌单给池音").font(.system(size: 18, weight: .bold))
                 }
                 Spacer()
                 Button(isSaved ? "完成" : "关闭") { ex.cancel(); dismiss() }
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
             }
             steps
         }
@@ -287,12 +287,12 @@ struct AggTasteExportSheet: View {
                 let on = i + 1 <= cur
                 HStack(spacing: 5) {
                     Text("\(i + 1)").font(.system(size: 11, weight: .bold)).frame(width: 18, height: 18)
-                        .background(Circle().fill(on ? Color.cyan : Color.white.opacity(0.12)))
-                        .foregroundStyle(on ? Color.black : Color.white.opacity(0.5))
+                        .background(Circle().fill(on ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.12)))
+                        .foregroundStyle(on ? Color.black : BaoziTheme.brown.opacity(0.5))
                     Text(t).font(.system(size: 12, weight: i + 1 == cur ? .bold : .regular))
-                        .foregroundStyle(on ? Color.white : Color.white.opacity(0.4))
+                        .foregroundStyle(on ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.4))
                 }
-                if i < 2 { Capsule().fill(Color.white.opacity(i + 1 < cur ? 0.5 : 0.12)).frame(height: 2) }
+                if i < 2 { Capsule().fill(BaoziTheme.brown.opacity(i + 1 < cur ? 0.5 : 0.12)).frame(height: 2) }
             }
         }
     }
@@ -302,15 +302,15 @@ struct AggTasteExportSheet: View {
         case .idle, .scanning:
             center {
                 ProgressView().controlSize(.large)
-                Text("正在整理能导出的内容…").font(.system(size: 14)).foregroundStyle(.white.opacity(0.6))
+                Text("正在整理能导出的内容…").font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
             }
         case .choosing:
             if let o = open, let b = buckets.first(where: { $0.id == o }) { detail(b) } else { home }
         case .working(let name, let i, let n):
             center {
-                ProgressView(value: Double(i), total: Double(max(n, 1))).tint(.cyan).frame(width: 220)
+                ProgressView(value: Double(i), total: Double(max(n, 1))).tint(BaoziTheme.pink).frame(width: 220)
                 Text("正在取歌 \(i + 1) / \(n)").font(.system(size: 17, weight: .bold))
-                Text(name).font(.system(size: 13)).foregroundStyle(.white.opacity(0.55)).lineLimit(2).multilineTextAlignment(.center)
+                Text(name).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(2).multilineTextAlignment(.center)
                 bigButton("取消", filled: false) { ex.cancel() }
             }
         case .ready(let l, let n):
@@ -318,29 +318,29 @@ struct AggTasteExportSheet: View {
                 Image(systemName: "doc.badge.arrow.up.fill").font(.system(size: 46)).foregroundStyle(.orange)
                 Text("还差最后一步：保存文件").font(.system(size: 19, weight: .bold))
                 Text("已整理好 \(l) 份、\(n) 首。\n已自动存一份到「文件 › 我的 iPhone › 包子」：\n\(ex.file?.lastPathComponent ?? "")\n想放到 iCloud 云盘等别处，点下面选位置。")
-                    .font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
+                    .font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).multilineTextAlignment(.center)
                 if ex.file != nil {
                     Button { exporting = true } label: { bigLabel("选择保存位置", "folder.badge.plus", filled: true) }.buttonStyle(.plain)
                 }
                 if let e = exportError { Text(e).font(.system(size: 12.5)).foregroundStyle(.red) }
-                Button("重新选择内容") { ex.backToChoose() }.font(.system(size: 14)).foregroundStyle(.white.opacity(0.55))
+                Button("重新选择内容") { ex.backToChoose() }.font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.55))
             }
         case .saved(let l, let n, let place):
             center {
                 Image(systemName: "checkmark.seal.fill").font(.system(size: 46)).foregroundStyle(.green)
                 Text("已保存").font(.system(size: 19, weight: .bold))
                 Text("\(l) 份 · \(n) 首\n存在：\(place)\n另有一份在「文件 › 我的 iPhone › 包子」。\n到池音「设置 → 导入包子歌单」选这个文件。")
-                    .font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
+                    .font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).multilineTextAlignment(.center)
                 Button { exporting = true } label: { bigLabel("再存到别处", "folder.badge.plus", filled: false) }.buttonStyle(.plain)
                 if let f = ex.file {
-                    ShareLink(item: f) { Label("用分享发送（AirDrop 等）", systemImage: "square.and.arrow.up").font(.system(size: 13.5)) }.tint(.cyan)
+                    ShareLink(item: f) { Label("用分享发送（AirDrop 等）", systemImage: "square.and.arrow.up").font(.system(size: 13.5)) }.tint(BaoziTheme.pink)
                 }
-                Button("继续导别的") { ex.backToChoose() }.font(.system(size: 14)).foregroundStyle(.white.opacity(0.55))
+                Button("继续导别的") { ex.backToChoose() }.font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.55))
             }
         case .failed(let m):
             center {
                 Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 40)).foregroundStyle(.orange)
-                Text(m).font(.system(size: 14)).foregroundStyle(.white.opacity(0.75)).multilineTextAlignment(.center)
+                Text(m).font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.75)).multilineTextAlignment(.center)
                 bigButton("重试", filled: true) { Task { await ex.scan() } }
             }
         }
@@ -353,7 +353,7 @@ struct AggTasteExportSheet: View {
             ScrollView {
                 VStack(spacing: 12) {
                     Text("点进去选要导的歌单。融合是各家合并后的推荐，最值得先看。")
-                        .font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.5))
+                        .font(.system(size: 12.5)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
                     ForEach(buckets) { b in bucketCard(b) }
                 }.padding(.horizontal, 16).padding(.vertical, 8)
@@ -367,23 +367,23 @@ struct AggTasteExportSheet: View {
         let big = b.id == "fusion"
         return Button { withAnimation(.snappy) { open = b.id } } label: {
             HStack(spacing: 14) {
-                Image(systemName: b.symbol).font(.system(size: big ? 22 : 18, weight: .semibold)).foregroundStyle(.black)
+                Image(systemName: b.symbol).font(.system(size: big ? 22 : 18, weight: .semibold)).foregroundStyle(Color.white)
                     .frame(width: big ? 48 : 42, height: big ? 48 : 42)
                     .background(RoundedRectangle(cornerRadius: 13, style: .continuous).fill(b.tint.gradient))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(b.title).font(.system(size: big ? 18 : 16, weight: .bold))
-                    Text(b.subtitle).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                    Text(b.subtitle).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 }
                 Spacer()
                 if n > 0 {
                     Text("已选 \(n)").font(.system(size: 12, weight: .bold)).padding(.horizontal, 10).padding(.vertical, 4)
-                        .background(Capsule().fill(Color.cyan)).foregroundStyle(Color.black)
+                        .background(Capsule().fill(BaoziTheme.pink)).foregroundStyle(Color.white)
                 }
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.3))
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.3))
             }
             .padding(.horizontal, 14).padding(.vertical, big ? 16 : 13)
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(big ? 0.10 : 0.06)))
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(big ? b.tint.opacity(0.5) : Color.white.opacity(0.06), lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(BaoziTheme.brown.opacity(big ? 0.10 : 0.06)))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(big ? b.tint.opacity(0.5) : BaoziTheme.brown.opacity(0.06), lineWidth: 1))
             .contentShape(Rectangle())
         }.buttonStyle(.plain)
     }
@@ -398,26 +398,26 @@ struct AggTasteExportSheet: View {
                 Text(b.title).font(.system(size: 22, weight: .bold))
                 Spacer()
                 Button(all ? "取消全选" : "全选这一类") { if all { ex.picked.subtract(ids) } else { ex.picked.formUnion(ids) } }
-                    .font(.system(size: 13, weight: .semibold)).tint(.cyan)
+                    .font(.system(size: 13, weight: .semibold)).tint(BaoziTheme.pink)
             }.padding(.horizontal, 20).padding(.vertical, 6)
             ScrollView {
                 VStack(spacing: 16) {
                     ForEach(groups, id: \.0) { g, rows in
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text(g).font(.system(size: 13, weight: .bold)).foregroundStyle(.white.opacity(0.55))
+                                Text(g).font(.system(size: 13, weight: .bold)).foregroundStyle(BaoziTheme.brown.opacity(0.55))
                                 Spacer()
                                 let gids = Set(rows.map(\.id)); let gall = gids.isSubset(of: ex.picked)
                                 Button(gall ? "取消" : "全选") { if gall { ex.picked.subtract(gids) } else { ex.picked.formUnion(gids) } }
-                                    .font(.system(size: 12)).tint(.cyan)
+                                    .font(.system(size: 12)).tint(BaoziTheme.pink)
                             }.padding(.horizontal, 6)
                             VStack(spacing: 0) {
                                 ForEach(Array(rows.enumerated()), id: \.element.id) { i, it in
                                     row(it, platform: b.id != "fusion")
-                                    if i < rows.count - 1 { Divider().overlay(Color.white.opacity(0.06)).padding(.leading, 46) }
+                                    if i < rows.count - 1 { Divider().overlay(BaoziTheme.brown.opacity(0.06)).padding(.leading, 46) }
                                 }
                             }
-                            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.06)))
+                            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(BaoziTheme.brown.opacity(0.06)))
                         }
                     }
                 }.padding(.horizontal, 16).padding(.vertical, 8)
@@ -434,10 +434,10 @@ struct AggTasteExportSheet: View {
         return Button { if on { ex.picked.remove(it.id) } else { ex.picked.insert(it.id) } } label: {
             HStack(spacing: 12) {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 21))
-                    .foregroundStyle(on ? Color.cyan : Color.white.opacity(0.25))
+                    .foregroundStyle(on ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.25))
                 Text(shown).font(.system(size: 14.5)).lineLimit(2).multilineTextAlignment(.leading)
                 Spacer(minLength: 6)
-                if it.count > 0 { Text("\(it.count) 首").font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)) }
+                if it.count > 0 { Text("\(it.count) 首").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4)) }
             }
             .padding(.horizontal, 14).padding(.vertical, 11).contentShape(Rectangle())
         }.buttonStyle(.plain)
@@ -447,21 +447,21 @@ struct AggTasteExportSheet: View {
 
     private var footer: some View {
         VStack(spacing: 8) {
-            Divider().overlay(Color.white.opacity(0.08))
+            Divider().overlay(BaoziTheme.brown.opacity(0.08))
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ex.picked.isEmpty ? "还没选内容" : "已选 \(ex.picked.count) 项").font(.system(size: 14, weight: .bold))
-                    Text(ex.picked.isEmpty ? "点上面的类别进去勾选" : "下一步：取歌并生成文件").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.5))
+                    Text(ex.picked.isEmpty ? "点上面的类别进去勾选" : "下一步：取歌并生成文件").font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 }
                 Spacer()
                 Button { ex.run() } label: {
                     HStack(spacing: 6) { Text("开始导出"); Image(systemName: "arrow.right") }
                         .font(.system(size: 16, weight: .bold)).padding(.horizontal, 24).padding(.vertical, 13)
-                        .background(Capsule().fill(ex.picked.isEmpty ? Color.white.opacity(0.1) : Color.cyan))
-                        .foregroundStyle(ex.picked.isEmpty ? Color.white.opacity(0.35) : Color.black)
+                        .background(Capsule().fill(ex.picked.isEmpty ? BaoziTheme.brown.opacity(0.1) : BaoziTheme.pink))
+                        .foregroundStyle(ex.picked.isEmpty ? BaoziTheme.brown.opacity(0.35) : Color.white)
                 }.buttonStyle(.plain).disabled(ex.picked.isEmpty)
             }.padding(.horizontal, 18).padding(.bottom, 10)
-        }.background(.ultraThinMaterial)
+        }.background(BaoziTheme.cream)
     }
 
     // MARK: 小零件
@@ -472,8 +472,8 @@ struct AggTasteExportSheet: View {
     private func bigLabel(_ t: String, _ icon: String, filled: Bool) -> some View {
         Label(t, systemImage: icon).font(.system(size: 17, weight: .bold))
             .padding(.horizontal, 28).padding(.vertical, 15)
-            .background(Capsule().fill(filled ? Color.cyan : Color.white.opacity(0.1)))
-            .foregroundStyle(filled ? Color.black : Color.white)
+            .background(Capsule().fill(filled ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.1)))
+            .foregroundStyle(filled ? Color.black : BaoziTheme.brown)
     }
     private func bigButton(_ t: String, filled: Bool, _ a: @escaping () -> Void) -> some View {
         Button(action: a) { bigLabel(t, filled ? "arrow.clockwise" : "xmark", filled: filled) }.buttonStyle(.plain)
