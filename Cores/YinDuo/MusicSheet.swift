@@ -54,7 +54,7 @@ struct QishuiScanPane: View {
             Text("用已登录的汽水音乐 App 扫码，并在汽水里点确认").font(.subheadline).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             ZStack {
-                RoundedRectangle(cornerRadius: 16).fill(.white)
+                RoundedRectangle(cornerRadius: 16).fill(BaoziTheme.brown)
                 if let image {
                     Image(uiImage: image).interpolation(.none).resizable().scaledToFit().padding(14)
                 } else { ProgressView().tint(.black) }
@@ -116,9 +116,9 @@ struct PhoneCodeLoginForm: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(hint).font(.footnote).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center)
+            Text(hint).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.7)).multilineTextAlignment(.center)
             HStack(spacing: 8) {
-                Text("+86").font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.7))
+                Text("+86").font(.system(size: 15, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                 TextField("手机号", text: $phone)
                     .keyboardType(.numberPad).textContentType(.telephoneNumber)
                     .focused($focus, equals: .phone)
@@ -138,7 +138,7 @@ struct PhoneCodeLoginForm: View {
                     Task { await sendCode() }
                 }
                 .font(.system(size: 13, weight: .semibold)).buttonStyle(.plain)
-                .foregroundStyle(canSend ? Color.cyan : .white.opacity(0.35))
+                .foregroundStyle(canSend ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.35))
                 .disabled(!canSend)
                 .fixedSize()
             }
@@ -148,7 +148,7 @@ struct PhoneCodeLoginForm: View {
             } label: {
                 Text(loggingIn ? "正在登录…" : "登录").font(.system(size: 15, weight: .semibold)).frame(maxWidth: .infinity).frame(height: 40)
             }
-            .buttonStyle(.borderedProminent).tint(.cyan)
+            .buttonStyle(.borderedProminent).tint(BaoziTheme.pink)
             .disabled(loggingIn || phone.count != 11 || code.count < 4)
             if let error {
                 Text(error).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center)
@@ -198,7 +198,7 @@ struct PhoneCodeLoginForm: View {
 private extension View {
     func loginField() -> some View {
         padding(.horizontal, 14).frame(height: 44)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.white.opacity(0.08)))
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(BaoziTheme.brown.opacity(0.08)))
     }
 }
 

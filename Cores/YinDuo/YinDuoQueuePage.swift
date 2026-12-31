@@ -24,7 +24,7 @@ struct PlayQueuePage: View {
                             }
                             .onMove(perform: editing ? { player.moveQueue(fromOffsets: $0, toOffset: $1) } : nil)
                         } footer: {
-                            Text(footer).font(.footnote).foregroundStyle(.white.opacity(0.5)).padding(.top, 8)
+                            Text(footer).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.top, 8)
                         }
                     }
                     .listStyle(.plain)
@@ -56,10 +56,10 @@ struct PlayQueuePage: View {
                 Text(player.sourceName.isEmpty ? "当前队列" : "来自「\(player.sourceName)」")
                     .font(.system(size: 14, weight: .semibold)).lineLimit(1)
                 Text("共 \(player.queue.count) 首 · 后面还有 \(upcoming) 首")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
             }
             Spacer(minLength: 6)
-            pill(editing ? "完成" : "排序", icon: editing ? "checkmark" : "arrow.up.arrow.down", tint: editing ? .cyan : nil) {
+            pill(editing ? "完成" : "排序", icon: editing ? "checkmark" : "arrow.up.arrow.down", tint: editing ? BaoziTheme.pink : nil) {
                 withAnimation(.snappy) { editing.toggle() }
             }
             .disabled(player.queue.count < 2)
@@ -95,11 +95,11 @@ struct PlayQueuePage: View {
             HStack(spacing: 12) {
                 Group {
                     if current {
-                        Image(systemName: "waveform").foregroundStyle(.cyan)
+                        Image(systemName: "waveform").foregroundStyle(BaoziTheme.pink)
                             .symbolEffect(.variableColor.iterative, isActive: player.isPlaying)
                     } else {
                         Text("\(i + 1)").font(.system(size: 13, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(.white.opacity(i < player.index ? 0.3 : 0.5))
+                            .foregroundStyle(BaoziTheme.brown.opacity(i < player.index ? 0.3 : 0.5))
                     }
                 }
                 .frame(width: 24)
@@ -107,9 +107,9 @@ struct PlayQueuePage: View {
                     .opacity(i < player.index ? 0.55 : 1)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(s.title).font(.system(size: 15, weight: current ? .bold : .semibold)).lineLimit(1)
-                        .foregroundStyle(current ? .cyan : .white.opacity(i < player.index ? 0.55 : 1))
+                        .foregroundStyle(current ? BaoziTheme.pink : BaoziTheme.brown.opacity(i < player.index ? 0.55 : 1))
                     Text(current ? "正在播放 · \(s.artist)" : s.artist)
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                     AggOfflineNote(state: offline.state(s))   // 待播里本家已退出的：改用哪家 / 置灰原因
                 }
                 Spacer(minLength: 6)
@@ -122,8 +122,8 @@ struct PlayQueuePage: View {
         }
         .buttonStyle(.plain)
         .overlay(alignment: .trailing) { if !editing { downloadIcon(s) } }
-        .listRowBackground(current ? Color.cyan.opacity(0.14) : Color.clear)
-        .listRowSeparatorTint(.white.opacity(0.08))
+        .listRowBackground(current ? BaoziTheme.pink.opacity(0.14) : Color.clear)
+        .listRowSeparatorTint(BaoziTheme.brown.opacity(0.08))
         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             if !current {
@@ -144,7 +144,7 @@ struct PlayQueuePage: View {
         } label: {
             Image(systemName: done ? "arrow.down.circle.fill" : busy ? "arrow.down.circle.dotted" : "arrow.down.circle")
                 .font(.system(size: 20))
-                .foregroundStyle(done ? Color.cyan : .white.opacity(busy ? 0.5 : 0.8))
+                .foregroundStyle(done ? BaoziTheme.pink : BaoziTheme.brown.opacity(busy ? 0.5 : 0.8))
                 .frame(width: 40, height: 44)
                 .contentShape(Rectangle())
         }
@@ -162,10 +162,10 @@ struct PlayQueuePage: View {
 
     private var empty: some View {
         VStack(spacing: 10) {
-            Image(systemName: "music.note.list").font(.system(size: 34)).foregroundStyle(.cyan)
+            Image(systemName: "music.note.list").font(.system(size: 34)).foregroundStyle(BaoziTheme.pink)
             Text("待播清单是空的").font(.headline)
             Text("去今天 / 搜索 / 歌手里点一首开始放，或者长按一首选「下一首播放」。")
-                .font(.footnote).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
+                .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).multilineTextAlignment(.center)
         }
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

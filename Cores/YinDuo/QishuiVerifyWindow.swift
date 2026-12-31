@@ -89,7 +89,7 @@ struct QishuiVerifyView: View {
                     // 官方组件一直留在视图树里保持运行，原生表单只是盖在上面。
                     WebHost(webView: web).clipShape(RoundedRectangle(cornerRadius: 14))
                         .allowsHitTesting(webShown).accessibilityHidden(!webShown)
-                    if !webShown { form.frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(white: 0.11)) }
+                    if !webShown { form.frame(maxWidth: .infinity, maxHeight: .infinity).background(BaoziTheme.cream) }
                 }
             }
             .padding(18)
@@ -97,8 +97,8 @@ struct QishuiVerifyView: View {
             .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color(white: 0.11)))
             .padding(16)
         }
-        .preferredColorScheme(.dark)
-        .tint(.cyan)
+        .preferredColorScheme(.light)
+        .tint(BaoziTheme.pink)
         .task { await poll() }
         .onChange(of: snap.step) { _, step in
             notice = ""
@@ -125,7 +125,7 @@ struct QishuiVerifyView: View {
                     .font(.system(size: 26, weight: .semibold).monospacedDigit()).multilineTextAlignment(.center)
                     .focused($focused)
                     .padding(.horizontal, 14).frame(height: 54)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.white.opacity(0.08)))
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(BaoziTheme.brown.opacity(0.08)))
                     .onChange(of: code) { _, v in
                         let d = String(v.filter(\.isNumber).prefix(snap.length)); if d != v { code = d }
                     }

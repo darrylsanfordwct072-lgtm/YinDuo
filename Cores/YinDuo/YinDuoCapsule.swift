@@ -52,7 +52,7 @@ struct CommentsSheet: View {
             .scrollContentBackground(.hidden)
         }
         .presentationDetents([.medium, .large])
-        .presentationBackground(.ultraThinMaterial)
+        .presentationBackground(BaoziTheme.cream)
         .task(id: latest) { await load(reset: true) }
     }
 
@@ -111,7 +111,7 @@ struct CapsuleActions: View {
                     }
                 }
             } label: {
-                item(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : .white, n: info?.likeCount)
+                item(player.liked ? "heart.fill" : "heart", tint: player.liked ? .pink : BaoziTheme.brown, n: info?.likeCount)
             } primaryAction: {
                 player.toggleLike()
             }
@@ -119,7 +119,7 @@ struct CapsuleActions: View {
             .accessibilityLabel(player.liked ? "取消收藏" : "收藏")
             .tourTarget(.like)
             Button { SongMenuCenter.shared.commentsOpen = true } label: {
-                item("text.bubble", tint: .white, n: info?.commentCount)
+                item("text.bubble", tint: BaoziTheme.brown, n: info?.commentCount)
             }
             .buttonStyle(.plain).accessibilityLabel("评论")
             if let song = player.current {
@@ -157,7 +157,7 @@ struct CapsuleActions: View {
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: CapsuleActions.iconW)
             if !num.isEmpty {
-                Text(num).font(numFont).foregroundStyle(.white.opacity(0.7))
+                Text(num).font(numFont).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                     .lineLimit(1).fixedSize()
             }
         }
@@ -199,7 +199,7 @@ struct CommentsPanel: View {
                     HStack(spacing: 6) {
                         Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold))
                         Text("评论").font(.system(size: 17, weight: .bold))
-                        if let n = counts[tab], n > 0 { Text(NowCapsule.short(n)).font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)) }
+                        if let n = counts[tab], n > 0 { Text(NowCapsule.short(n)).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
                     }
                     .frame(height: 44).padding(.trailing, 24).contentShape(Rectangle())
                 }
@@ -215,9 +215,9 @@ struct CommentsPanel: View {
                         Button { tab = p } label: {
                             Text(PlatformBrand.name(p).replacingOccurrences(of: "音乐", with: ""))
                                 .font(.system(size: 13, weight: tab == p ? .bold : .medium))
-                                .foregroundStyle(tab == p ? .white : .white.opacity(0.6))
+                                .foregroundStyle(tab == p ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.6))
                                 .padding(.horizontal, 14).frame(height: 30)
-                                .background(Capsule().fill(tab == p ? PlatformBrand.color(p).opacity(0.55) : .white.opacity(0.08)))
+                                .background(Capsule().fill(tab == p ? PlatformBrand.color(p).opacity(0.55) : BaoziTheme.brown.opacity(0.08)))
                         }
                         .buttonStyle(.plain)
                     }
@@ -228,7 +228,7 @@ struct CommentsPanel: View {
             .padding(.bottom, 6)
             List {
                 if items.isEmpty {
-                    Text(status).font(.system(size: 14)).foregroundStyle(.white.opacity(0.6))
+                    Text(status).font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                         .frame(maxWidth: .infinity).padding(.vertical, 30).listRowBackground(Color.clear)
                 }
                 ForEach(items) { c in
@@ -237,14 +237,14 @@ struct CommentsPanel: View {
                             .frame(width: 32, height: 32).clipShape(Circle())
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
-                                Text(c.nickname).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+                                Text(c.nickname).font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                                 Spacer()
                                 if c.likeCount > 0 {
-                                    Label(NowCapsule.short(c.likeCount), systemImage: "heart").font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
+                                    Label(NowCapsule.short(c.likeCount), systemImage: "heart").font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                                 }
                             }
                             Text(c.content).font(.system(size: 15))
-                            Text(c.date, format: .dateTime.year().month().day()).font(.system(size: 11)).foregroundStyle(.white.opacity(0.4))
+                            Text(c.date, format: .dateTime.year().month().day()).font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -295,7 +295,7 @@ private struct CapsuleDownload<Cell: View>: View {
     var body: some View {
         let done = dl.isDownloaded(song), busy = dl.isPending(song)
         cell(done ? "arrow.down.circle.fill" : busy ? "arrow.down.circle.dotted" : "arrow.down.circle",
-             done ? .cyan : .white, nil)
+             done ? BaoziTheme.pink : BaoziTheme.brown, nil)
             .contentShape(Rectangle())
             .onTapGesture { SongMenuCenter.shared.download(song, player: player) }
             .onLongPressGesture(minimumDuration: 0.45) {
@@ -321,7 +321,7 @@ private struct CapsuleVolume: View {
     var body: some View {
         Image(systemName: CapsuleVolume.icon(player.volume))
             .font(.system(size: 20, weight: .semibold))
-            .foregroundStyle(player.volume < 0.001 ? Color.orange : Color.white)
+            .foregroundStyle(player.volume < 0.001 ? Color.orange : BaoziTheme.brown)
             .contentTransition(.symbolEffect(.replace))
             .frame(width: 30, height: DockTrackLayout.lineRow, alignment: .center)
             .padding(.top, 16)

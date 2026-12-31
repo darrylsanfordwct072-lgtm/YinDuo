@@ -41,12 +41,12 @@ struct LanLoginEntryRow: View {
     var body: some View {
         Button { LanLoginNav.shared.open = true } label: {
             HStack(spacing: 12) {
-                Image(systemName: "globe").font(.system(size: 15, weight: .semibold)).foregroundStyle(.cyan)
+                Image(systemName: "globe").font(.system(size: 15, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
                     .frame(width: 22)
                 Text("浏览器登录").font(.system(size: 15, weight: .semibold))
-                Text("电脑浏览器打开地址扫码").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                Text("电脑浏览器打开地址扫码").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.4))
             }
             .padding(.horizontal, 16).frame(height: 48).contentShape(Rectangle())
         }
@@ -77,19 +77,19 @@ struct LanLoginPage: View {
                     SectionHeader(title: "已打开的浏览器")
                     clientsCard
                     Text("登录凭证只保存在这台手机上，浏览器只拿到二维码和登录状态。离开本页或 10 分钟后服务自动关闭。")
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.45))
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                         .padding(.top, 14).padding(.horizontal, 4)
                 }
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
-            .background(Color.black.ignoresSafeArea())
+            .background(BaoziTheme.cream.ignoresSafeArea())
             .navigationTitle("浏览器登录")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { Button("完成", action: close).fontWeight(.semibold) }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .onAppear {
             idleBefore = UIApplication.shared.isIdleTimerDisabled
             UIApplication.shared.isIdleTimerDisabled = true
@@ -114,7 +114,7 @@ struct LanLoginPage: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("在电脑浏览器里扫码登录").font(.system(size: 22, weight: .bold))
             Text("电脑和手机连同一个 Wi‑Fi，在电脑浏览器地址栏输入下面的地址，点平台出二维码，用那家官方 App 扫。\n也可以直接点下面没登录的平台，在本机出码。")
-                .font(.system(size: 14)).foregroundStyle(.white.opacity(0.7)).fixedSize(horizontal: false, vertical: true)
+                .font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.7)).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.top, 12)
     }
@@ -128,8 +128,8 @@ struct LanLoginPage: View {
                 Spacer()
                 if let stopsAt = lan.stopsAt, lan.isRunning {
                     Text(timerInterval: Date()...stopsAt, countsDown: true).monospacedDigit()
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
-                    Text("后关闭").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
+                    Text("后关闭").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 }
             }
             if let port = lan.port {
@@ -144,7 +144,7 @@ struct LanLoginPage: View {
                 }
             }
             if let name = lan.serviceName {
-                Text("局域网名称：\(name)").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                Text("局域网名称：\(name)").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
             }
             if let notice = lan.notice {
                 Text(notice).font(.system(size: 13)).foregroundStyle(.orange)
@@ -170,7 +170,7 @@ struct LanLoginPage: View {
                         status(p.id)
                         if !core.isLoggedIn(p.id) {
                             Image(systemName: openPane == p.id ? "chevron.up" : "chevron.down")
-                                .font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.45))
+                                .font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                         }
                     }
                     .padding(.horizontal, 16).frame(height: 48).contentShape(Rectangle())
@@ -178,13 +178,13 @@ struct LanLoginPage: View {
                 .buttonStyle(.plain)
                 if openPane == p.id && !core.isLoggedIn(p.id) {
                     Group {
-                        if p.id == "qishui" { QRLoginPane().colorScheme(.dark) }
+                        if p.id == "qishui" { QRLoginPane().colorScheme(.light) }
                         else if p.id == "qq" { QQLoginPane() }
                         else if let platform = Platform(rawValue: p.id) { PlatformQRPane(platform: platform) }
                     }
                     .padding(.bottom, 14).transition(.opacity)
                 }
-                if p.id != YDLanProtocol.platforms.last?.id { Divider().overlay(.white.opacity(0.1)).padding(.leading, 38) }
+                if p.id != YDLanProtocol.platforms.last?.id { Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 38) }
             }
         }
         .liquidGlass(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -196,24 +196,24 @@ struct LanLoginPage: View {
         } else if lan.scanStates[p] == "scanned" {
             Text("已扫码，请在手机上确认").font(.system(size: 13, weight: .semibold)).foregroundStyle(.yellow)
         } else if lan.scanStates[p] == "waiting" {
-            Text("浏览器已出码，等待扫码").font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+            Text("浏览器已出码，等待扫码").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
         } else {
-            Text("未登录").font(.system(size: 13)).foregroundStyle(.white.opacity(0.45))
+            Text("未登录").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
         }
     }
 
     private var clientsCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             if lan.clients.isEmpty {
-                Text("还没有浏览器打开").font(.system(size: 14)).foregroundStyle(.white.opacity(0.5))
+                Text("还没有浏览器打开").font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     .padding(16)
             } else {
                 ForEach(lan.clients) { c in
                     HStack(spacing: 12) {
-                        Image(systemName: "desktopcomputer").foregroundStyle(.cyan)
+                        Image(systemName: "desktopcomputer").foregroundStyle(BaoziTheme.pink)
                         Text(c.ip).font(.system(size: 15, weight: .semibold, design: .monospaced))
                         Spacer()
-                        Text(c.lastSeen, style: .time).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                        Text(c.lastSeen, style: .time).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     }
                     .padding(.horizontal, 16).frame(height: 44)
                 }

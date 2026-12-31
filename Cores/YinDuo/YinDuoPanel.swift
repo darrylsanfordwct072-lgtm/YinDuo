@@ -49,7 +49,7 @@ struct YinDuoPanelContent: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            Divider().overlay(.white.opacity(0.12)).padding(.horizontal, 20)
+            Divider().overlay(BaoziTheme.brown.opacity(0.12)).padding(.horizontal, 20)
         }
     }
 
@@ -84,7 +84,7 @@ struct YinDuoPanelContent: View {
                     .padding(.horizontal, 16).padding(.bottom, 12)
                 }
             }
-            Divider().overlay(.white.opacity(0.12)).padding(.horizontal, 20)
+            Divider().overlay(BaoziTheme.brown.opacity(0.12)).padding(.horizontal, 20)
         }
         .scrollIndicators(.hidden)
         .animation(.snappy, value: detail)
@@ -108,7 +108,7 @@ enum Platform: String, CaseIterable {
         case .netease: .red
         case .qq: .green
         case .kugou: .blue
-        case .qishui: .cyan
+        case .qishui: BaoziTheme.pink
         case .bodian: .yellow
         }
     }
@@ -137,14 +137,14 @@ struct SongRow: View {
         HStack(spacing: 12) {
             if let index {
                 Text("\(index + 1)").font(.system(size: 13, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(.white.opacity(0.45)).frame(width: 22)
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.45)).frame(width: 22)
             }
             CoverThumb(url: song.coverURL, size: 46)
             VStack(alignment: .leading, spacing: 3) {
                 Text(song.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    .foregroundStyle(playing ? Color(red: 1.0, green: 0.56, blue: 0.42) : .white)
+                    .foregroundStyle(playing ? Color(red: 1.0, green: 0.56, blue: 0.42) : BaoziTheme.brown)
                 Text(song.album.isEmpty ? song.artist : "\(song.artist) · \(song.album)")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
                 AggOfflineNote(state: state)
                 DownloadNoteLine(song: song)
             }
@@ -171,7 +171,7 @@ struct AggOfflineNote: View {
                 Text(note).lineLimit(1)
             }
             .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(state.isGrey ? Color.orange : state.isLocalOnly ? Color.white.opacity(0.5) : Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.85))
+            .foregroundStyle(state.isGrey ? Color.orange : state.isLocalOnly ? BaoziTheme.brown.opacity(0.5) : Color(red: 1.0, green: 0.56, blue: 0.42).opacity(0.85))
             .accessibilityIdentifier("aggOfflineNote")
         }
     }
@@ -183,7 +183,7 @@ struct LoginPrompt: View {
         VStack(spacing: 12) {
             Image(systemName: "qrcode.viewfinder").font(.system(size: 40)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
             Text("先登录汽水音乐").font(.headline)
-            Text("登录后才能拿推荐、搜歌和整曲播放").font(.footnote).foregroundStyle(.white.opacity(0.6))
+            Text("登录后才能拿推荐、搜歌和整曲播放").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
             Button("去扫码登录", action: go).buttonStyle(.borderedProminent).tint(Color(red: 1.0, green: 0.56, blue: 0.42))
         }
         .frame(maxWidth: .infinity).padding(.vertical, 40)

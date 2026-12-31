@@ -128,7 +128,7 @@ struct SongMenuOverlay: View {
         }
         .frame(maxWidth: center.song == nil ? nil : .infinity, maxHeight: center.song == nil ? nil : .infinity, alignment: .bottom)
         .allowsHitTesting(center.song != nil)
-        .foregroundStyle(.white)
+        .foregroundStyle(BaoziTheme.brown)
     }
 }
 
@@ -166,7 +166,7 @@ private struct SongMenuCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            Divider().overlay(.white.opacity(0.12))
+            Divider().overlay(BaoziTheme.brown.opacity(0.12))
             Group {
                 switch page {
                 case .main: mainPage
@@ -215,7 +215,7 @@ private struct SongMenuCard: View {
             CoverThumb(url: song.coverURL, size: 44)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.system(size: 15, weight: .bold)).lineLimit(1)
-                Text("\(song.title) · \(song.artist)").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                Text("\(song.title) · \(song.artist)").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
             }
             Spacer(minLength: 4)
             PlatformDots(lit: [Platform(rawValue: song.provider) ?? .qishui])
@@ -291,13 +291,13 @@ private struct SongMenuCard: View {
                         Image(systemName: m.icon).font(.system(size: 17, weight: .semibold))
                         Text(m.title).font(.system(size: 11.5, weight: on ? .semibold : .regular))
                     }
-                    .foregroundStyle(.white.opacity(on ? 1 : 0.55))
+                    .foregroundStyle(BaoziTheme.brown.opacity(on ? 1 : 0.55))
                     .frame(maxWidth: .infinity).frame(height: 58)
                     .background {
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(.white.opacity(on ? 0.16 : 0.05))
+                            .fill(BaoziTheme.brown.opacity(on ? 0.16 : 0.05))
                             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .strokeBorder(.white.opacity(on ? 0.28 : 0.08), lineWidth: 0.8))
+                                .strokeBorder(BaoziTheme.brown.opacity(on ? 0.28 : 0.08), lineWidth: 0.8))
                     }
                     .contentShape(Rectangle())
                 }
@@ -329,7 +329,7 @@ private struct SongMenuCard: View {
                     platformBlock(p)
                 }
                 if mine.isRefreshing && mine.sections.isEmpty {
-                    HStack { ProgressView().tint(.white); Text("正在读歌单…").font(.footnote) }.padding(16)
+                    HStack { ProgressView().tint(BaoziTheme.brown); Text("正在读歌单…").font(.footnote) }.padding(16)
                 }
             }
             .padding(.bottom, 8)
@@ -343,14 +343,14 @@ private struct SongMenuCard: View {
         HStack(spacing: 6) {
             AggPlatformLabel(platform: p, selected: true)
             Spacer()
-            if case .searching = state { ProgressView().scaleEffect(0.6).tint(.white) }
+            if case .searching = state { ProgressView().scaleEffect(0.6).tint(BaoziTheme.brown) }
         }
         .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 4)
         if let target = state.song {
             let lists = menu.playlists(on: p)
             if lists.isEmpty {
                 Text(mine.isRefreshing ? "正在读这家的歌单…" : "这家还没有自建歌单，用「新建歌单」建一个")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).padding(.horizontal, 18).padding(.vertical, 6)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.horizontal, 18).padding(.vertical, 6)
             }
             ForEach(lists) { l in
                 Button { add(target, to: l) } label: {
@@ -358,11 +358,11 @@ private struct SongMenuCard: View {
                         CoverThumb(url: l.coverURL, size: 34)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(l.name).font(.system(size: 14, weight: .semibold)).lineLimit(1)
-                            Text(l.trackCount > 0 ? "\(l.trackCount) 首" : "空歌单").font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
+                            Text(l.trackCount > 0 ? "\(l.trackCount) 首" : "空歌单").font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                         }
                         Spacer()
-                        if busy == l.id { ProgressView().tint(.white).scaleEffect(0.7) } else {
-                            Image(systemName: "plus.circle").foregroundStyle(.white.opacity(0.7))
+                        if busy == l.id { ProgressView().tint(BaoziTheme.brown).scaleEffect(0.7) } else {
+                            Image(systemName: "plus.circle").foregroundStyle(BaoziTheme.brown.opacity(0.7))
                         }
                     }
                     .padding(.horizontal, 18).padding(.vertical, 6)
@@ -374,11 +374,11 @@ private struct SongMenuCard: View {
             }
             if target.provider != song.provider {
                 Text("这家用的是匹配到的同一首：\(target.title) · \(target.artist)")
-                    .font(.system(size: 11)).foregroundStyle(.white.opacity(0.45)).padding(.horizontal, 18).padding(.bottom, 4)
+                    .font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).padding(.horizontal, 18).padding(.bottom, 4)
             }
         } else {
             Text(state.reason ?? "")
-                .font(.system(size: 12)).foregroundStyle(.white.opacity(0.4))
+                .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                 .padding(.horizontal, 18).padding(.vertical, 6)
         }
     }
@@ -403,7 +403,7 @@ private struct SongMenuCard: View {
                                 Text(core.name(p)).font(.system(size: 13, weight: newPlatform == p ? .bold : .medium))
                             }
                             .padding(.horizontal, 12).frame(height: 32)
-                            .background(Capsule().fill(.white.opacity(newPlatform == p ? 0.22 : 0.06)))
+                            .background(Capsule().fill(BaoziTheme.brown.opacity(newPlatform == p ? 0.22 : 0.06)))
                             .opacity(blocked ? 0.4 : 1)
                         }
                         .buttonStyle(.plain)
@@ -418,20 +418,20 @@ private struct SongMenuCard: View {
                 .focused($nameFocused)
                 .submitLabel(.done)
                 .padding(.horizontal, 14).frame(height: 42)
-                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.white.opacity(0.08)))
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(BaoziTheme.brown.opacity(0.08)))
                 .padding(.horizontal, 16)
                 .accessibilityIdentifier("songMenuNewName")
             let target = newPlatform.isEmpty ? nil : menu.availability(song, on: newPlatform, probe: false)
             Text(createHint(target))
-                .font(.system(size: 12)).foregroundStyle(target?.song == nil ? .orange : .white.opacity(0.55))
+                .font(.system(size: 12)).foregroundStyle(target?.song == nil ? .orange : BaoziTheme.brown.opacity(0.55))
                 .padding(.horizontal, 18)
             Button { create(target?.song) } label: {
                 HStack {
-                    if busy == "create" { ProgressView().tint(.white) }
+                    if busy == "create" { ProgressView().tint(BaoziTheme.brown) }
                     Text(target?.song == nil ? "只建空歌单" : "新建并加入这首").font(.system(size: 15, weight: .bold))
                 }
                 .frame(maxWidth: .infinity).frame(height: 44)
-                .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.45))
+                .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.45))
             }
             .buttonStyle(.plain)
             .disabled(busy != nil || newPlatform.isEmpty || newName.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -484,8 +484,8 @@ private struct SongMenuCard: View {
         return Button(action: action) {
             Text(text).font(.system(size: 14, weight: on ? .bold : .medium)).monospacedDigit()
                 .frame(maxWidth: .infinity).frame(height: 46)
-                .background(shape.fill(.white.opacity(on ? 0.2 : 0.06)))
-                .overlay(shape.strokeBorder(.white.opacity(on ? 0.3 : 0.08), lineWidth: 0.8))
+                .background(shape.fill(BaoziTheme.brown.opacity(on ? 0.2 : 0.06)))
+                .overlay(shape.strokeBorder(BaoziTheme.brown.opacity(on ? 0.3 : 0.08), lineWidth: 0.8))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -505,7 +505,7 @@ private struct SongMenuCard: View {
         let range = upNextRange
         return Group {
             if range.isEmpty {
-                Text("后面没有歌了").font(.system(size: 14)).foregroundStyle(.white.opacity(0.6))
+                Text("后面没有歌了").font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     .frame(maxWidth: .infinity).padding(.vertical, 28)
                     .accessibilityIdentifier("songMenuUpNextEmpty")
             } else {
@@ -533,10 +533,10 @@ private struct SongMenuCard: View {
                 CoverThumb(url: s.coverURL, size: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    Text(s.artist).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    Text(s.artist).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
                 }
                 Spacer(minLength: 6)
-                Image(systemName: "play.fill").font(.system(size: 11)).foregroundStyle(.white.opacity(0.4))
+                Image(systemName: "play.fill").font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
             }
             .padding(.horizontal, 18).padding(.vertical, 7)
             .contentShape(Rectangle())
@@ -576,12 +576,12 @@ private struct SongMenuCard: View {
                     Text(chosen.isEmpty ? "勾选要下载的歌" : "下载已选 \(chosen.count) 首")
                         .font(.system(size: 14, weight: .bold))
                         .padding(.horizontal, 14).frame(height: 32)
-                        .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(chosen.isEmpty ? 0.08 : 0.45))
+                        .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(chosen.isEmpty ? 0.08 : 0.45))
                 }
                 .disabled(chosen.isEmpty)
                 .accessibilityIdentifier("songMenuDownloadPicked")
             }
-            .font(.system(size: 14, weight: .semibold)).foregroundStyle(.cyan).buttonStyle(.plain)
+            .font(.system(size: 14, weight: .semibold)).foregroundStyle(BaoziTheme.pink).buttonStyle(.plain)
             .padding(.horizontal, 18).padding(.vertical, 10)
             ScrollViewReader { proxy in
                 ScrollView {
@@ -607,12 +607,12 @@ private struct SongMenuCard: View {
                 HStack(spacing: 12) {
                     Image(systemName: done ? "checkmark.circle.fill" : on ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 20))
-                        .foregroundStyle(done ? .white.opacity(0.25) : on ? .cyan : .white.opacity(0.4))
+                        .foregroundStyle(done ? BaoziTheme.brown.opacity(0.25) : on ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.4))
                     CoverThumb(url: s.coverURL, size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(s.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                            .foregroundStyle(playing ? .cyan : .white)
-                        Text(s.artist).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                            .foregroundStyle(playing ? BaoziTheme.pink : BaoziTheme.brown)
+                        Text(s.artist).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
                     }
                     Spacer(minLength: 6)
                 }
@@ -622,7 +622,7 @@ private struct SongMenuCard: View {
             Button { SongMenuCenter.shared.download(s, player: player) } label: {
                 Image(systemName: done ? "arrow.down.circle.fill" : busy ? "arrow.down.circle.dotted" : "arrow.down.circle")
                     .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(done ? .cyan : .white.opacity(0.85))
+                    .foregroundStyle(done ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.85))
                     .frame(width: 44, height: 40).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -724,12 +724,12 @@ private struct SongMenuItem: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.system(size: 15, weight: .semibold))
                     if let note, !note.isEmpty {
-                        Text(note).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                        Text(note).font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 6)
-                if spinning { ProgressView().tint(.white).scaleEffect(0.75) }
-                else if chevron { Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.4)) }
+                if spinning { ProgressView().tint(BaoziTheme.brown).scaleEffect(0.75) }
+                else if chevron { Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.4)) }
             }
             .padding(.horizontal, 18).frame(minHeight: 50)
             .contentShape(Rectangle())

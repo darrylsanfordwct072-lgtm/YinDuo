@@ -26,7 +26,7 @@ struct TodayTab: View {
                                     Text(s.title).font(.system(size: 14, weight: .semibold))
                                 }
                                 .padding(.horizontal, 16).frame(height: 38)
-                                .liquidGlass(Capsule(), interactive: true, tint: player.sourceName == s.title ? .cyan.opacity(0.35) : nil)
+                                .liquidGlass(Capsule(), interactive: true, tint: player.sourceName == s.title ? BaoziTheme.pink.opacity(0.35) : nil)
                             }
                             .buttonStyle(.plain)
                         }
@@ -89,7 +89,7 @@ struct FusionHero: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("融合电台").font(.system(size: 24, weight: .heavy))
-                    Text("按你的口味一直放下去，播完自动续").font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+                    Text("按你的口味一直放下去，播完自动续").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                     HStack(spacing: 8) {
                         ForEach(Platform.allCases, id: \.self) { p in
                             HStack(spacing: 3) {
@@ -105,7 +105,7 @@ struct FusionHero: View {
                 Image(systemName: player.sourceName == YDQishui.defaultScene.title && player.isPlaying ? "waveform" : "play.fill")
                     .font(.system(size: 24, weight: .bold))
                     .frame(width: 62, height: 62)
-                    .liquidGlass(Circle(), interactive: true, tint: .cyan.opacity(0.45))
+                    .liquidGlass(Circle(), interactive: true, tint: BaoziTheme.pink.opacity(0.45))
             }
             .padding(18)
             .frame(maxWidth: .infinity)
@@ -130,7 +130,7 @@ struct SearchTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             GlassField(text: $keyword, prompt: "搜歌名 / 歌手", onSubmit: search)
-            if !status.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)).padding(.top, 10) }
+            if !status.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.top, 10) }
             if songs.isEmpty && artists.isEmpty && !hot.isEmpty {
                 SectionHeader(title: "大家在搜")
                 FlowChips(items: hot) { keyword = $0; search() }
@@ -199,12 +199,12 @@ struct GlassField: View {
     let onSubmit: () -> Void
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.white.opacity(0.6))
-            TextField("", text: $text, prompt: Text(prompt).foregroundStyle(.white.opacity(0.45)))
+            Image(systemName: "magnifyingglass").foregroundStyle(BaoziTheme.brown.opacity(0.6))
+            TextField("", text: $text, prompt: Text(prompt).foregroundStyle(BaoziTheme.brown.opacity(0.45)))
                 .submitLabel(.search).onSubmit(onSubmit)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
             if !text.isEmpty {
-                Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5)) }
+                Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(BaoziTheme.brown.opacity(0.5)) }
             }
         }
         .padding(.horizontal, 16).frame(height: 46)
@@ -250,7 +250,7 @@ struct ArtistTab: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             GlassField(text: $keyword, prompt: "搜歌手，比如 周杰伦", onSubmit: search)
-            if !status.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)).padding(.top, 10) }
+            if !status.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.top, 10) }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 86), spacing: 12)], spacing: 16) {
                 ForEach(artists) { a in
                     Button { open(.artist(a)) } label: { ArtistBubble(artist: a) }.buttonStyle(.plain)
@@ -292,14 +292,14 @@ struct ArtistDetail: View {
                     Button { player.playList(songs, start: 0, name: artist.name); played() } label: {
                         Label("只放 TA 的歌", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                             .padding(.horizontal, 16).frame(height: 38)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                     }
                     .buttonStyle(.plain).disabled(songs.isEmpty)
                 }
             }
             .padding(.vertical, 8)
             SectionHeader(title: "热门歌曲")
-            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)) }
+            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
             ForEach(Array(songs.enumerated()), id: \.element.id) { i, s in
                 Button { player.playList(songs, start: i, name: artist.name); played() } label: {
                     SongRow(song: s, index: i, playing: player.current?.id == s.id)
@@ -329,17 +329,17 @@ struct PlaylistDetail: View {
                 CoverThumb(url: playlist.coverURL, size: 100)
                 VStack(alignment: .leading, spacing: 8) {
                     Text(playlist.name).font(.system(size: 20, weight: .heavy)).lineLimit(2)
-                    if !songs.isEmpty { Text("\(songs.count) 首").font(.caption).foregroundStyle(.white.opacity(0.6)) }
+                    if !songs.isEmpty { Text("\(songs.count) 首").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
                     Button { player.playList(songs, start: 0, name: playlist.name); played() } label: {
                         Label("全部播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                             .padding(.horizontal, 16).frame(height: 38)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                     }
                     .buttonStyle(.plain).disabled(songs.isEmpty)
                 }
             }
             .padding(.vertical, 8)
-            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)).padding(.top, 12) }
+            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.top, 12) }
             ForEach(Array(songs.enumerated()), id: \.element.id) { i, s in
                 Button { player.playList(songs, start: i, name: playlist.name); played() } label: {
                     SongRow(song: s, index: i, playing: player.current?.id == s.id)
@@ -393,9 +393,9 @@ struct MineTab: View {
                     .font(.system(size: 15, weight: .semibold))
                 Spacer()
                 Text(on.map(\.name).joined(separator: "、")).font(.system(size: 12))
-                    .foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     .rotationEffect(.degrees(listShown ? 180 : 0))
             }
             .padding(.horizontal, 16).frame(height: 48).contentShape(Rectangle())
@@ -409,28 +409,28 @@ struct MineTab: View {
             VStack(spacing: 0) {
                 platformsHeader
                 #if !targetEnvironment(macCatalyst)
-                Divider().overlay(.white.opacity(0.1)).padding(.leading, 16)
+                Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 16)
                 LanLoginEntryRow()
                 #endif
                 if listShown {
-                Divider().overlay(.white.opacity(0.1)).padding(.leading, 16)
+                Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 16)
                 ForEach(Platform.allCases, id: \.self) { p in
                     HStack(spacing: 12) {
                         Circle().fill(p.color).frame(width: 10, height: 10)
                         Text(p.name + "音乐").font(.system(size: 15, weight: .semibold))
                         Spacer()
                         if p == .qishui && qishui.isLoggedIn {
-                            Text(qishui.nickname).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7))
+                            Text(qishui.nickname).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                             Menu { Button("退出登录", role: .destructive) { Task { try? await YDAggCore.shared.signOutAndPurge("qishui") } } } label: {
-                                Image(systemName: "ellipsis.circle").foregroundStyle(.white.opacity(0.7))
+                                Image(systemName: "ellipsis.circle").foregroundStyle(BaoziTheme.brown.opacity(0.7))
                             }
                         } else if p == .qishui {
                             Button(loginOpen == p ? "收起" : "登录") { withAnimation(.snappy) { loginOpen = loginOpen == p ? nil : p } }
                                 .font(.system(size: 13, weight: .semibold)).buttonStyle(.plain).foregroundStyle(p.color)
                         } else if let name = platforms.nicknames[p.rawValue] {
-                            Text(name).font(.system(size: 13)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+                            Text(name).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.7)).lineLimit(1)
                             Menu { Button("退出登录", role: .destructive) { Task { try? await YDAggCore.shared.signOutAndPurge(p.rawValue) } } } label: {
-                                Image(systemName: "ellipsis.circle").foregroundStyle(.white.opacity(0.7))
+                                Image(systemName: "ellipsis.circle").foregroundStyle(BaoziTheme.brown.opacity(0.7))
                             }
                         } else {
                             Button(loginOpen == p ? "收起" : "扫码登录") { withAnimation(.snappy) { loginOpen = loginOpen == p ? nil : p } }
@@ -440,11 +440,11 @@ struct MineTab: View {
                     .padding(.horizontal, 16).frame(height: 48)
                     if loginOpen == p && !p.connected {
                         Group {
-                            if p == .qishui { QRLoginPane().colorScheme(.dark) } else if p == .qq { QQLoginPane() } else { PlatformQRPane(platform: p) }
+                            if p == .qishui { QRLoginPane().colorScheme(.light) } else if p == .qq { QQLoginPane() } else { PlatformQRPane(platform: p) }
                         }
                         .padding(.bottom, 14).transition(.opacity)
                     }
-                    if p != Platform.allCases.last { Divider().overlay(.white.opacity(0.1)).padding(.leading, 38) }
+                    if p != Platform.allCases.last { Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 38) }
                 }
                 }
             }
@@ -452,10 +452,10 @@ struct MineTab: View {
             SectionHeader(title: "外观")
             Button(action: onPalette) {
                 HStack(spacing: 12) {
-                    Image(systemName: "paintpalette.fill").font(.system(size: 16, weight: .semibold)).foregroundStyle(.cyan)
+                    Image(systemName: "paintpalette.fill").font(.system(size: 16, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
                     Text("鱼池与歌词样式").font(.system(size: 15, weight: .semibold))
                     Spacer()
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                 }
                 .padding(.horizontal, 16).frame(height: 48)
                 .liquidGlass(RoundedRectangle(cornerRadius: 22, style: .continuous), interactive: true)
@@ -470,10 +470,10 @@ struct MineTab: View {
                                 CoverThumb(url: p.coverURL, size: 46)
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(p.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                                    if p.trackCount > 0 { Text("\(p.trackCount) 首").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)) }
+                                    if p.trackCount > 0 { Text("\(p.trackCount) 首").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
                                 }
                                 Spacer()
-                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.4))
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                             }
                             .padding(.vertical, 6).contentShape(Rectangle())
                         }
@@ -512,15 +512,15 @@ struct PlatformQRPane: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("用已登录的\(PlatformBrand.name(platform.rawValue)) App 扫码并确认").font(.footnote).foregroundStyle(.white.opacity(0.7))
+            Text("用已登录的\(PlatformBrand.name(platform.rawValue)) App 扫码并确认").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.7))
             ZStack {
-                RoundedRectangle(cornerRadius: 14).fill(.white)
+                RoundedRectangle(cornerRadius: 14).fill(BaoziTheme.brown)
                 if let image {
                     Image(uiImage: image).interpolation(.none).resizable().scaledToFit().padding(10)
                 } else { ProgressView().tint(.black) }
             }
             .frame(width: 180, height: 180)
-            Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
+            Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).multilineTextAlignment(.center)
             HStack(spacing: 12) {
                 Button("刷新二维码") { refresh = UUID() }
                 Button(saved ? "已存到相册" : "存到相册") {
@@ -581,15 +581,15 @@ struct QQLoginPane: View {
                                    login: { try await YDQQLogin.shared.phoneLogin(phone: $0, code: $1) })
                     .padding(.horizontal, 16)
             } else {
-                Text(channel.scanHint).font(.footnote).foregroundStyle(.white.opacity(0.7))
+                Text(channel.scanHint).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                 ZStack {
-                    RoundedRectangle(cornerRadius: 14).fill(.white)
+                    RoundedRectangle(cornerRadius: 14).fill(BaoziTheme.brown)
                     if let image {
                         Image(uiImage: image).interpolation(.none).resizable().scaledToFit().padding(10)
                     } else { ProgressView().tint(.black) }
                 }
                 .frame(width: 180, height: 180)
-                Text(status).font(.footnote).foregroundStyle(failed ? Color.red : .white.opacity(0.6)).multilineTextAlignment(.center)
+                Text(status).font(.footnote).foregroundStyle(failed ? Color.red : BaoziTheme.brown.opacity(0.6)).multilineTextAlignment(.center)
                 HStack(spacing: 12) {
                     Button("刷新二维码") { newCode() }
                     Button(saved ? "已存到相册" : "存到相册") {
