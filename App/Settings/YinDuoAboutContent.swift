@@ -113,17 +113,17 @@ struct YinDuoAboutSections: View {
     private func group(_ g: YinDuoAboutContent.Group) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             if let t = g.title, !t.isEmpty {
-                Text(t).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).padding(.leading, 6)
+                Text(t).font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.leading, 6)
             }
             VStack(spacing: 0) {
                 ForEach(g.items) { i in
-                    if i.id != g.items.first?.id { Divider().overlay(.white.opacity(0.08)).padding(.leading, 60) }
+                    if i.id != g.items.first?.id { Divider().overlay(BaoziTheme.brown.opacity(0.08)).padding(.leading, 60) }
                     row(i)
                 }
             }
             .liquidGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
             if let f = g.footer, !f.isEmpty {
-                Text(f).font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)).padding(.horizontal, 6)
+                Text(f).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4)).padding(.horizontal, 6)
             }
         }
     }
@@ -136,11 +136,11 @@ struct YinDuoAboutSections: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(i.title).font(.system(size: 15.5, weight: .semibold))
                     if let s = i.subtitle, !s.isEmpty {
-                        Text(s).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+                        Text(s).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 8)
-                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.3))
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.3))
             }
             .padding(.horizontal, 15).frame(minHeight: 60)
             .contentShape(Rectangle())
@@ -155,7 +155,7 @@ struct YinDuoAboutSections: View {
         if UIImage(named: local) != nil {
             Image(local).resizable().scaledToFill()
         } else {
-            AsyncImage(url: YinDuoAboutContent.iconURL(name)) { $0.resizable().scaledToFill() } placeholder: { Color.white.opacity(0.12) }
+            AsyncImage(url: YinDuoAboutContent.iconURL(name)) { $0.resizable().scaledToFill() } placeholder: { BaoziTheme.brown.opacity(0.12) }
         }
     }
 

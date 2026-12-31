@@ -85,7 +85,7 @@ struct SettingsIcon: View {
         RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
             .fill(LinearGradient(colors: [tint.opacity(0.95), tint.opacity(0.72)], startPoint: .top, endPoint: .bottom))
             .frame(width: size, height: size)
-            .overlay(Image(systemName: symbol).font(.system(size: size * 0.5, weight: .semibold)).foregroundStyle(.white))
+            .overlay(Image(systemName: symbol).font(.system(size: size * 0.5, weight: .semibold)).foregroundStyle(BaoziTheme.brown))
     }
 }
 
@@ -103,14 +103,14 @@ struct AppIconImage: View {
             if let img = Self.image { Image(uiImage: img).resizable().scaledToFill() }
             else {
                 ZStack {
-                    Color(red: 0.28, green: 0.17, blue: 0.11)
+                    Color.white.opacity(0.72)
                     Image(systemName: "music.note").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
                 }
             }
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous).stroke(.white.opacity(0.12), lineWidth: 0.5))
+        .overlay(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous).stroke(BaoziTheme.brown.opacity(0.12), lineWidth: 0.5))
     }
 }
 
@@ -125,9 +125,9 @@ struct SettingsNoticesPage: View {
             VStack(alignment: .leading, spacing: 12) {
                 if notices.items.isEmpty {
                     VStack(spacing: 10) {
-                        Image(systemName: "bell.slash").font(.system(size: 30)).foregroundStyle(.white.opacity(0.35))
-                        Text(loading ? "正在获取…" : "暂时没有通知").foregroundStyle(.white.opacity(0.55))
-                        Text("新功能、使用教程会在这里发").font(.system(size: 12)).foregroundStyle(.white.opacity(0.4))
+                        Image(systemName: "bell.slash").font(.system(size: 30)).foregroundStyle(BaoziTheme.brown.opacity(0.35))
+                        Text(loading ? "正在获取…" : "暂时没有通知").foregroundStyle(BaoziTheme.brown.opacity(0.55))
+                        Text("新功能、使用教程会在这里发").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 50)
                 } else {
@@ -152,9 +152,9 @@ struct SettingsNoticesPage: View {
                 if !notices.isRead(n) { Circle().fill(Color.red).frame(width: 8, height: 8) }
                 Text(n.title).font(.system(size: 16, weight: .bold))
                 Spacer()
-                if let d = n.date { Text(d).font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)) }
+                if let d = n.date { Text(d).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4)) }
             }
-            Text(n.body).font(.system(size: 14)).foregroundStyle(.white.opacity(0.75)).fixedSize(horizontal: false, vertical: true)
+            Text(n.body).font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.75)).fixedSize(horizontal: false, vertical: true)
             if let url = n.link {
                 Button { notices.markRead(n); YinDuoAbout.open(url) } label: {
                     HStack(spacing: 6) {
@@ -185,7 +185,7 @@ struct SettingsAboutPage: View {
                     AppIconImage(size: 84)
                     Text(YinDuoAbout.appName).font(.system(size: 24, weight: .bold))
                     Text("版本 \(YinDuoAbout.version)（\(YinDuoAbout.build)）").font(.system(size: 13, design: .monospaced))
-                        .foregroundStyle(.white.opacity(0.5))
+                        .foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 }
                 .padding(.top, 10)
 
@@ -193,12 +193,12 @@ struct SettingsAboutPage: View {
 
                 VStack(spacing: 0) {
                     info("支持平台", CoreSlots.supportedPlatforms)
-                    Divider().overlay(.white.opacity(0.08)).padding(.leading, 16)
+                    Divider().overlay(BaoziTheme.brown.opacity(0.08)).padding(.leading, 16)
                     info("账号凭证", "只存在本机，不上传")
-                    Divider().overlay(.white.opacity(0.08)).padding(.leading, 16)
+                    Divider().overlay(BaoziTheme.brown.opacity(0.08)).padding(.leading, 16)
                     if CoreSlots.showPersonalLinks {
                         link("源码", "github.com/81199000/YinDuo", YinDuoAbout.sourceURL, id: "about.source")
-                        Divider().overlay(.white.opacity(0.08)).padding(.leading, 16)
+                        Divider().overlay(BaoziTheme.brown.opacity(0.08)).padding(.leading, 16)
                     }
                     Button {
                         SettingsNav.shared.category = nil
@@ -219,7 +219,7 @@ struct SettingsAboutPage: View {
                 if CoreSlots.showPersonalLinks { YinDuoAboutSections() }
 
                 Text(CoreSlots.aboutDisclaimer)
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)).multilineTextAlignment(.center)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4)).multilineTextAlignment(.center)
                     .padding(.horizontal, 10)
             }
             .padding(.horizontal, 16).padding(.bottom, 20)
@@ -234,33 +234,33 @@ struct SettingsAboutPage: View {
                 SettingsIcon(symbol: "arrow.triangle.2.circlepath", tint: Color(red: 0.24, green: 0.78, blue: 0.48))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("版本更新").font(.system(size: 15.5, weight: .semibold))
-                    Text(statusText).font(.system(size: 12)).foregroundStyle(update.hasUpdate ? Color(red: 1.0, green: 0.56, blue: 0.42) : .white.opacity(0.5))
+                    Text(statusText).font(.system(size: 12)).foregroundStyle(update.hasUpdate ? Color(red: 1.0, green: 0.56, blue: 0.42) : BaoziTheme.brown.opacity(0.5))
                 }
                 Spacer()
                 Button {
                     Task { await update.check(auto: false) }
                 } label: {
                     Group {
-                        if update.checking { ProgressView().controlSize(.small).tint(.white) }
+                        if update.checking { ProgressView().controlSize(.small).tint(BaoziTheme.brown) }
                         else { Text("检查更新").font(.system(size: 13, weight: .semibold)) }
                     }
                     .padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(.white.opacity(0.12), in: Capsule())
+                    .background(BaoziTheme.brown.opacity(0.12), in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("about.checkUpdate")
             }
             if update.hasUpdate, let r = update.latest {
                 if !r.notes.isEmpty {
-                    Text(r.notes).font(.system(size: 13)).foregroundStyle(.white.opacity(0.75)).fixedSize(horizontal: false, vertical: true)
+                    Text(r.notes).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.75)).fixedSize(horizontal: false, vertical: true)
                 }
                 Text("装新版不会丢登录和设置。")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 #if targetEnvironment(macCatalyst)
                 MacUpdateAction(release: r)
                 #else
                 Button { YinDuoAbout.open(r.page ?? YinDuoAbout.siteURL) } label: {
-                    Text("去官网下载新版").font(.system(size: 14, weight: .bold)).foregroundStyle(.black)
+                    Text("去官网下载新版").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity).frame(height: 42)
                         .background(Color(red: 1.0, green: 0.56, blue: 0.42), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
@@ -277,8 +277,8 @@ struct SettingsAboutPage: View {
             HStack {
                 Text(k).font(.system(size: 15))
                 Spacer()
-                Text(v).font(.system(size: 14)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
-                Image(systemName: "arrow.up.right").font(.system(size: 12)).foregroundStyle(.white.opacity(0.4))
+                Text(v).font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
+                Image(systemName: "arrow.up.right").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
             }
             .padding(.horizontal, 16).frame(height: 48)
             .contentShape(Rectangle())
@@ -299,7 +299,7 @@ struct SettingsAboutPage: View {
         HStack {
             Text(k).font(.system(size: 15))
             Spacer()
-            Text(v).font(.system(size: 14)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+            Text(v).font(.system(size: 14)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
         }
         .padding(.horizontal, 16).frame(height: 48)
     }
@@ -333,7 +333,7 @@ struct SettingsFeedbackHost: ViewModifier {
                     }
                 }
                 .tint(Color(red: 1.0, green: 0.56, blue: 0.42))
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
             }
             .task {
                 let env = ProcessInfo.processInfo.environment["YD_FEEDBACK"]

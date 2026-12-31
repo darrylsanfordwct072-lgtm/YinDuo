@@ -127,10 +127,10 @@ struct StorageSettingsPage: View {
                             } label: {
                                 Text(CacheLimit.title(mb))
                                     .font(.system(size: 13, weight: on ? .semibold : .regular))
-                                    .foregroundStyle(.white.opacity(on ? 1 : 0.6))
+                                    .foregroundStyle(BaoziTheme.brown.opacity(on ? 1 : 0.6))
                                     .frame(maxWidth: .infinity).frame(height: 36)
                                     .background(RoundedRectangle(cornerRadius: 11, style: .continuous)
-                                        .fill(.white.opacity(on ? 0.18 : 0.05)))
+                                        .fill(BaoziTheme.brown.opacity(on ? 0.18 : 0.05)))
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -140,14 +140,14 @@ struct StorageSettingsPage: View {
                     .padding(10)
                 }
                 Text("缓存合计超过上限时，自动从最久没听的开始清；下载的歌不算缓存，不会被清。")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.45)).padding(.horizontal, 8).padding(.top, -10)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).padding(.horizontal, 8).padding(.top, -10)
 
                 Button { confirming = true } label: {
                     HStack(spacing: 8) {
-                        if clearing { ProgressView().tint(.white) } else { Image(systemName: "trash") }
+                        if clearing { ProgressView().tint(BaoziTheme.brown) } else { Image(systemName: "trash") }
                         Text(clearing ? "正在清理…" : "清理缓存")
                     }
-                    .font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
+                    .font(.system(size: 16, weight: .semibold)).foregroundStyle(BaoziTheme.brown)
                     .frame(maxWidth: .infinity).frame(height: 50)
                     .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.red.opacity(0.75)))
                 }
@@ -179,23 +179,23 @@ struct StorageSettingsPage: View {
                 VStack(spacing: 4) {
                     Text(size(u.cache + u.downloads + u.app)).font(.system(size: 30, weight: .bold, design: .rounded))
                     Text(u.free.map { "共占用 · 手机还剩 \(size($0))" } ?? "共占用")
-                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                        .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 }
                 GeometryReader { g in
                     HStack(spacing: 2) {
                         bar(.orange, u.cache, total, g.size.width)
-                        bar(.cyan, u.downloads, total, g.size.width)
-                        bar(.white.opacity(0.35), u.app, total, g.size.width)
+                        bar(BaoziTheme.pink, u.downloads, total, g.size.width)
+                        bar(BaoziTheme.brown.opacity(0.35), u.app, total, g.size.width)
                     }
                 }
                 .frame(height: 10).clipShape(Capsule())
                 VStack(spacing: 0) {
                     line(.orange, "缓存", u.cache, note: limitMB > 0 ? "上限 \(CacheLimit.title(limitMB))" : nil)
-                    if u.downloads > 0 { line(.cyan, "下载的歌", u.downloads) }
-                    line(.white.opacity(0.35), "App 本身", u.app)
+                    if u.downloads > 0 { line(BaoziTheme.pink, "下载的歌", u.downloads) }
+                    line(BaoziTheme.brown.opacity(0.35), "App 本身", u.app)
                 }
             } else {
-                ProgressView("正在统计").tint(.white).frame(maxWidth: .infinity).padding(.vertical, 30)
+                ProgressView("正在统计").tint(BaoziTheme.brown).frame(maxWidth: .infinity).padding(.vertical, 30)
             }
         }
         .padding(16)
@@ -210,16 +210,16 @@ struct StorageSettingsPage: View {
         HStack(spacing: 10) {
             Circle().fill(c).frame(width: 8, height: 8)
             Text(title).font(.system(size: 14))
-            if let note { Text(note).font(.system(size: 11)).foregroundStyle(.white.opacity(0.4)) }
+            if let note { Text(note).font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.4)) }
             Spacer()
-            Text(size(v)).font(.system(size: 14, design: .monospaced)).foregroundStyle(.white.opacity(0.7))
+            Text(size(v)).font(.system(size: 14, design: .monospaced)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
         }
         .padding(.vertical, 7)
     }
 
     private func group<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).padding(.leading, 6)
+            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.leading, 6)
             VStack(spacing: 0) { content() }.liquidGlass(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
     }

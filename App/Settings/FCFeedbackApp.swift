@@ -7,14 +7,14 @@ enum FCFeedbackApp {
     static let project = "音多"
 
     // 音多界面固定深色：墨蓝底 + 青色主色
-    static var background: Color { Color(red: 0.16, green: 0.10, blue: 0.07) }
-    static var surface: Color { Color.white.opacity(0.07) }
-    static var surfaceHigh: Color { Color.white.opacity(0.12) }
+    static var background: Color { BaoziTheme.cream }
+    static var surface: Color { BaoziTheme.brown.opacity(0.07) }
+    static var surfaceHigh: Color { BaoziTheme.brown.opacity(0.12) }
     static var accent: Color { Color(red: 1.0, green: 0.56, blue: 0.42) }
-    static var onAccent: Color { .black }
-    static var textPrimary: Color { .white }
-    static var textSecondary: Color { .white.opacity(0.6) }
-    static var textTertiary: Color { .white.opacity(0.38) }
+    static var onAccent: Color { .white }
+    static var textPrimary: Color { BaoziTheme.brown }
+    static var textSecondary: Color { BaoziTheme.brown.opacity(0.6) }
+    static var textTertiary: Color { BaoziTheme.brown.opacity(0.38) }
     static var radius: CGFloat { 12 }
 
     /// 操作日志：Documents/yinduo.log，反馈时附上（连同播放取源日志 play.log 的末尾）。

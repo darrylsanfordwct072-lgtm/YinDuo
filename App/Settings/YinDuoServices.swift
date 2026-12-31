@@ -295,20 +295,20 @@ struct NoticePopup: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
                 SettingsIcon(symbol: "bell.badge.fill", tint: .orange)
-                Text("包子通知").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+                Text("包子通知").font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                 Spacer()
-                if let d = notice.date { Text(d).font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)) }
+                if let d = notice.date { Text(d).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.4)) }
             }
             Text(notice.title).font(.system(size: 22, weight: .bold))
-            ScrollView { Text(notice.body).font(.system(size: 15)).foregroundStyle(.white.opacity(0.8)).frame(maxWidth: .infinity, alignment: .leading) }
+            ScrollView { Text(notice.body).font(.system(size: 15)).foregroundStyle(BaoziTheme.brown.opacity(0.8)).frame(maxWidth: .infinity, alignment: .leading) }
             HStack(spacing: 12) {
                 Button("知道了") { YinDuoNotices.shared.markRead(notice); close() }
                     .buttonStyle(.plain).font(.system(size: 15, weight: .semibold))
                     .frame(maxWidth: .infinity).frame(height: 46)
-                    .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(BaoziTheme.brown.opacity(0.1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 if let url = notice.link {
                     Button(notice.action ?? "去看看") { YinDuoNotices.shared.markRead(notice); close(); YinDuoAbout.open(url) }
-                        .buttonStyle(.plain).font(.system(size: 15, weight: .bold)).foregroundStyle(.black)
+                        .buttonStyle(.plain).font(.system(size: 15, weight: .bold)).foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity).frame(height: 46)
                         .background(Color(red: 1.0, green: 0.56, blue: 0.42), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
@@ -316,7 +316,7 @@ struct NoticePopup: View {
         }
         .padding(22)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(red: 0.16, green: 0.10, blue: 0.07).ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .background(BaoziTheme.cream.ignoresSafeArea())
+        .preferredColorScheme(.light)
     }
 }
