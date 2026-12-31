@@ -334,7 +334,7 @@ private struct AggChartsView: View {
         ScrollView(.horizontal) {
             HStack(spacing: 18) {
                 tab("") {
-                    Text("音多").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
+                    Text("包子").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
                         .foregroundStyle(scope.isEmpty ? .white : .white.opacity(0.6))
                 }
                 ForEach(explore.chartPlatforms, id: \.self) { p in

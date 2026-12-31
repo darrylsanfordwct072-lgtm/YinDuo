@@ -380,7 +380,7 @@ struct AggScopeTabs: View {
                 button("") {
                     HStack(spacing: 5) {
                         Image(systemName: "square.stack.3d.up.fill").font(.system(size: 11, weight: .bold))
-                        Text("音多").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
+                        Text("包子").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
                     }
                     .foregroundStyle(scope.isEmpty ? .white : .white.opacity(0.6))
                 }

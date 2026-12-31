@@ -242,7 +242,7 @@ struct AggTasteExportSheet: View {
         .fileExporter(isPresented: $exporting,
                       document: ex.file.map { TasteJSONDocument(url: $0) },
                       contentType: .json,
-                      defaultFilename: ex.file?.deletingPathExtension().lastPathComponent ?? "音多歌单") { r in
+                      defaultFilename: ex.file?.deletingPathExtension().lastPathComponent ?? "包子歌单") { r in
             switch r {
             case .success(let u): exportError = nil; ex.markSaved(AggTasteExporter.describe(u))
             case .failure(let e): exportError = "没存成功：\(e.localizedDescription)"
@@ -317,7 +317,7 @@ struct AggTasteExportSheet: View {
             center {
                 Image(systemName: "doc.badge.arrow.up.fill").font(.system(size: 46)).foregroundStyle(.orange)
                 Text("还差最后一步：保存文件").font(.system(size: 19, weight: .bold))
-                Text("已整理好 \(l) 份、\(n) 首。\n已自动存一份到「文件 › 我的 iPhone › 音多」：\n\(ex.file?.lastPathComponent ?? "")\n想放到 iCloud 云盘等别处，点下面选位置。")
+                Text("已整理好 \(l) 份、\(n) 首。\n已自动存一份到「文件 › 我的 iPhone › 包子」：\n\(ex.file?.lastPathComponent ?? "")\n想放到 iCloud 云盘等别处，点下面选位置。")
                     .font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
                 if ex.file != nil {
                     Button { exporting = true } label: { bigLabel("选择保存位置", "folder.badge.plus", filled: true) }.buttonStyle(.plain)
@@ -329,7 +329,7 @@ struct AggTasteExportSheet: View {
             center {
                 Image(systemName: "checkmark.seal.fill").font(.system(size: 46)).foregroundStyle(.green)
                 Text("已保存").font(.system(size: 19, weight: .bold))
-                Text("\(l) 份 · \(n) 首\n存在：\(place)\n另有一份在「文件 › 我的 iPhone › 音多」。\n到池音「设置 → 导入音多歌单」选这个文件。")
+                Text("\(l) 份 · \(n) 首\n存在：\(place)\n另有一份在「文件 › 我的 iPhone › 包子」。\n到池音「设置 → 导入包子歌单」选这个文件。")
                     .font(.system(size: 13)).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
                 Button { exporting = true } label: { bigLabel("再存到别处", "folder.badge.plus", filled: false) }.buttonStyle(.plain)
                 if let f = ex.file {
