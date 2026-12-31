@@ -12,7 +12,8 @@ struct YinDuoApp: App {
         if !d.bool(forKey: "lyricHaloOffMigrated") { d.set(false, forKey: "lyricHalo"); d.set(true, forKey: "lyricHaloOffMigrated") }
     }
     var body: some Scene {
-        WindowGroup { YinDuoRoot().tint(Color(red: 1.0, green: 0.56, blue: 0.42)).preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
+        // 包子音乐全新主界面（BaoziHome.swift），不再用卵石鱼池主屏 YinDuoRoot
+        WindowGroup { BaoziRoot().tint(Color(red: 1.0, green: 0.56, blue: 0.42)).preferredColorScheme(.dark).statusBarHidden().persistentSystemOverlays(.hidden).defersSystemGestures(on: .bottom) }
     }
 }
 
