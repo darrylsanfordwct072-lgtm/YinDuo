@@ -62,13 +62,13 @@ struct AggSettingsPage: View {
 
     private func group<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 7) {
-            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.5)).padding(.leading, 6)
+            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.leading, 6)
             VStack(spacing: 0) { content() }
                 .liquidGlass(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
     }
 
-    private var divider: some View { Divider().overlay(.white.opacity(0.08)).padding(.leading, 60) }
+    private var divider: some View { Divider().overlay(BaoziTheme.brown.opacity(0.08)).padding(.leading, 60) }
 
     private func open(_ c: SettingsCategory) {
         SettingsNav.shared.category = c
@@ -98,17 +98,17 @@ struct AggSettingsPage: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.system(size: 15.5, weight: .semibold))
                 if !sub.isEmpty {
-                    Text(sub).font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+                    Text(sub).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).lineLimit(1)
                 }
             }
             Spacer(minLength: 8)
-            if let value { Text(value).font(.system(size: 13)).foregroundStyle(.white.opacity(0.45)).lineLimit(1) }
+            if let value { Text(value).font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).lineLimit(1) }
             if badge > 0 {
-                Text("\(badge)").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                Text("\(badge)").font(.system(size: 11, weight: .bold)).foregroundStyle(BaoziTheme.brown)
                     .frame(minWidth: 18, minHeight: 18).padding(.horizontal, badge > 9 ? 4 : 0)
                     .background(Color.red, in: Capsule())
             }
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.3))
+            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.3))
         }
         .padding(.horizontal, 15).frame(minHeight: 60)
         .contentShape(Rectangle())

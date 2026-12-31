@@ -22,7 +22,7 @@ struct AggListeningModeRow: View {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Circle().fill(PlatformBrand.color("qishui")).frame(width: 8, height: 8)
                     Text("听歌模式").font(.system(size: 15, weight: .bold))
-                    Text(subtitle).font(.system(size: 12)).foregroundStyle(.white.opacity(0.45)).lineLimit(1)
+                    Text(subtitle).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).lineLimit(1)
                     Spacer()
                     if modes.isLoading && !modes.modes.isEmpty { ProgressView().controlSize(.small) }
                 }
@@ -43,7 +43,7 @@ struct AggListeningModeRow: View {
         if modes.modes.isEmpty {
             if let error = modes.error {
                 HStack(spacing: 10) {
-                    Text(error).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(2)
+                    Text(error).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(2)
                     Spacer(minLength: 6)
                     Button { Task { await modes.load(force: true) } } label: {
                         Text("重试").font(.system(size: 13, weight: .bold))
@@ -57,7 +57,7 @@ struct AggListeningModeRow: View {
                     HStack(spacing: 10) {
                         ForEach(0..<6, id: \.self) { _ in
                             RoundedRectangle(cornerRadius: YDListeningModeStyle.cardCornerRadius, style: .continuous)
-                                .fill(.white.opacity(0.07))
+                                .fill(BaoziTheme.brown.opacity(0.07))
                                 .frame(width: YDListeningModeStyle.cardSide, height: YDListeningModeStyle.cardSide)
                         }
                     }
@@ -111,10 +111,10 @@ struct AggListeningModeChip: View {
                 Circle().fill(YDListeningModeStyle.main(scene.mode)).frame(width: 6, height: 6)
                 Text(scene.title).font(.system(size: 9.5, weight: .bold)).lineLimit(1)
             }
-            .foregroundStyle(.white.opacity(0.92))
+            .foregroundStyle(BaoziTheme.brown.opacity(0.92))
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(YDListeningModeStyle.main(scene.mode).opacity(0.35), in: Capsule())
-            .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 0.6))
+            .overlay(Capsule().stroke(BaoziTheme.brown.opacity(0.25), lineWidth: 0.6))
             .fixedSize()
             .accessibilityLabel("听歌模式 \(scene.title)")
         }

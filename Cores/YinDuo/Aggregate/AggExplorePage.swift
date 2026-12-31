@@ -102,7 +102,7 @@ struct AggExplorePage: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            Divider().overlay(.white.opacity(0.12)).padding(.horizontal, 20)
+            Divider().overlay(BaoziTheme.brown.opacity(0.12)).padding(.horizontal, 20)
         }
         .contentShape(Rectangle())
         .scrollIndicators(.hidden)
@@ -136,8 +136,8 @@ struct AggExploreEntries: View {
             HStack(spacing: 6) {
                 Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(tint)
                 Text(title).font(.system(size: 13, weight: .bold))
-                if let detail { Text(detail).font(.system(size: 11)).foregroundStyle(.white.opacity(0.45)) }
-                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(.white.opacity(0.45))
+                if let detail { Text(detail).font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.45)) }
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .bold)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
             }
             .padding(.horizontal, 14).frame(height: 34)
             .liquidGlass(Capsule(), interactive: true, tint: tint.opacity(0.14))
@@ -180,9 +180,9 @@ private struct AggSquareView: View {
                         let on = c.title == current?.title
                         Button { withAnimation(.snappy) { selected = c.title } } label: {
                             Text(c.title).font(.system(size: 14, weight: on ? .bold : .medium))
-                                .foregroundStyle(on ? .white : .white.opacity(0.7))
+                                .foregroundStyle(on ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.7))
                                 .padding(.horizontal, 14).frame(height: 34)
-                                .liquidGlass(Capsule(), interactive: true, tint: on ? .cyan.opacity(0.4) : nil)
+                                .liquidGlass(Capsule(), interactive: true, tint: on ? BaoziTheme.pink.opacity(0.4) : nil)
                         }
                         .buttonStyle(.plain)
                         .id(c.title)
@@ -211,16 +211,16 @@ private struct AggSquareGrid: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 8) {
-                    Text("来自").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                    Text("来自").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     ForEach(platforms, id: \.self) { p in
                         HStack(spacing: 3) {
                             Circle().fill(PlatformBrand.color(p)).frame(width: 7, height: 7)
-                            Text(Platform(rawValue: p)?.name ?? p).font(.system(size: 11.5, weight: .medium)).foregroundStyle(.white.opacity(0.7))
+                            Text(Platform(rawValue: p)?.name ?? p).font(.system(size: 11.5, weight: .medium)).foregroundStyle(BaoziTheme.brown.opacity(0.7))
                         }
                     }
                     Spacer()
                     if !feed.items.isEmpty {
-                        Text("\(feed.items.count) 个").font(.system(size: 11.5).monospacedDigit()).foregroundStyle(.white.opacity(0.45))
+                        Text("\(feed.items.count) 个").font(.system(size: 11.5).monospacedDigit()).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                     }
                 }
                 .padding(.vertical, 6)
@@ -246,20 +246,20 @@ private struct AggSquareGrid: View {
     @ViewBuilder private var footer: some View {
         if feed.isLoading {
             HStack(spacing: 8) { ProgressView().controlSize(.small); Text(feed.items.isEmpty ? "正在拉各家歌单…" : "加载更多…").font(.system(size: 13)) }
-                .foregroundStyle(.white.opacity(0.6)).frame(maxWidth: .infinity)
+                .foregroundStyle(BaoziTheme.brown.opacity(0.6)).frame(maxWidth: .infinity)
         } else if let error = feed.errorMessage {
             HStack(spacing: 10) {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Text(error).font(.system(size: 12)).foregroundStyle(.white.opacity(0.7)).lineLimit(2)
+                Text(error).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.7)).lineLimit(2)
                 Spacer(minLength: 6)
                 Button("重试") { Task { await feed.loadMore() } }.font(.system(size: 13, weight: .bold))
             }
             .padding(12)
-            .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(BaoziTheme.brown.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         } else if feed.isSettled && feed.items.isEmpty {
             AggExploreEmpty(text: "这个分类暂时没有歌单")
         } else if feed.isSettled && !feed.hasMore {
-            Text("没有更多了").font(.system(size: 12)).foregroundStyle(.white.opacity(0.35)).frame(maxWidth: .infinity)
+            Text("没有更多了").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.35)).frame(maxWidth: .infinity)
         }
     }
 }
@@ -335,7 +335,7 @@ private struct AggChartsView: View {
             HStack(spacing: 18) {
                 tab("") {
                     Text("包子").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
-                        .foregroundStyle(scope.isEmpty ? .white : .white.opacity(0.6))
+                        .foregroundStyle(scope.isEmpty ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.6))
                 }
                 ForEach(explore.chartPlatforms, id: \.self) { p in
                     tab(p) { AggPlatformLabel(platform: p, selected: scope == p) }
@@ -350,7 +350,7 @@ private struct AggChartsView: View {
     private func tab<L: View>(_ id: String, @ViewBuilder label: () -> L) -> some View {
         Button { withAnimation(.snappy) { scope = id } } label: {
             label().padding(.vertical, 6)
-                .overlay(alignment: .bottom) { if scope == id { Capsule().fill(.white).frame(height: 2).offset(y: 4) } }
+                .overlay(alignment: .bottom) { if scope == id { Capsule().fill(BaoziTheme.brown).frame(height: 2).offset(y: 4) } }
         }
         .buttonStyle(.plain)
     }
@@ -378,7 +378,7 @@ private struct AggChartGroup: View {
                     Spacer()
                     if let limit, all.count > limit {
                         Button(action: more) {
-                            Text("全部 \(all.count) 个榜 ›").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(.cyan)
+                            Text("全部 \(all.count) 个榜 ›").font(.system(size: 12.5, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
                         }
                         .buttonStyle(.plain)
                     }
@@ -388,7 +388,7 @@ private struct AggChartGroup: View {
             if let error = explore.chartErrors[platform], all.isEmpty {
                 HStack(spacing: 10) {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                    Text("榜单没拉到：\(error)").font(.system(size: 12)).foregroundStyle(.white.opacity(0.7)).lineLimit(2)
+                    Text("榜单没拉到：\(error)").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.7)).lineLimit(2)
                     Spacer(minLength: 6)
                     Button(retrying ? "重试中…" : "重试") {
                         retrying = true
@@ -397,10 +397,10 @@ private struct AggChartGroup: View {
                     .font(.system(size: 13, weight: .bold)).disabled(retrying)
                 }
                 .padding(12)
-                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(BaoziTheme.brown.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else if all.isEmpty, explore.chartsLoading.contains(platform) || !showHead {
                 HStack(spacing: 8) { ProgressView().controlSize(.small); Text("加载中…").font(.system(size: 13)) }
-                    .foregroundStyle(.white.opacity(0.6)).padding(.vertical, 12)
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.vertical, 12)
             }
             ForEach(limit.map { Array(all.prefix($0)) } ?? all) { chart in
                 Button { AggExploreNav.shared.push(.list(chart.list)) } label: { AggChartRow(chart: chart) }
@@ -421,28 +421,28 @@ struct AggChartRow: View {
                 HStack(spacing: 6) {
                     Text(chart.name).font(.system(size: 15, weight: .bold)).lineLimit(1)
                     if let c = chart.caption, !c.isEmpty {
-                        Text(c).font(.system(size: 10.5)).foregroundStyle(.white.opacity(0.45)).lineLimit(1)
+                        Text(c).font(.system(size: 10.5)).foregroundStyle(BaoziTheme.brown.opacity(0.45)).lineLimit(1)
                     }
                 }
                 if let songs = explore.previews[chart.id] {
                     ForEach(Array(songs.enumerated()), id: \.offset) { i, s in
                         HStack(spacing: 6) {
                             Text("\(i + 1)").font(.system(size: 12, weight: .heavy).monospacedDigit())
-                                .foregroundStyle(i == 0 ? PlatformBrand.color(chart.platform) : .white.opacity(0.5)).frame(width: 12)
+                                .foregroundStyle(i == 0 ? PlatformBrand.color(chart.platform) : BaoziTheme.brown.opacity(0.5)).frame(width: 12)
                             Text(s.title).font(.system(size: 12.5, weight: .medium)).lineLimit(1)
-                            Text(s.artist).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.5)).lineLimit(1)
+                            Text(s.artist).font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).lineLimit(1)
                         }
                     }
                 } else if explore.previewErrors.contains(chart.id) {
-                    Text("前 3 首没拉到，点进去看全部").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.4))
+                    Text("前 3 首没拉到，点进去看全部").font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.4))
                 } else {
                     ForEach(0..<3, id: \.self) { _ in
-                        Capsule().fill(.white.opacity(0.08)).frame(width: 140, height: 10).padding(.vertical, 3)
+                        Capsule().fill(BaoziTheme.brown.opacity(0.08)).frame(width: 140, height: 10).padding(.vertical, 3)
                     }
                 }
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.3))
+            Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(BaoziTheme.brown.opacity(0.3))
                 .padding(.top, 32)
         }
         .padding(.vertical, 7)
@@ -465,7 +465,7 @@ struct AggHotCard: View {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(title).font(.system(size: 22, weight: .heavy))
-                    Text(subtitle).font(.system(size: 12)).foregroundStyle(.white.opacity(0.65)).lineLimit(2)
+                    Text(subtitle).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.65)).lineLimit(2)
                 }
                 Spacer()
                 Button { play(0) } label: {
@@ -477,7 +477,7 @@ struct AggHotCard: View {
                 .buttonStyle(.plain).disabled(explore.hot.isEmpty)
             }
             if !explore.hot.isEmpty {
-                Divider().overlay(.white.opacity(0.12))
+                Divider().overlay(BaoziTheme.brown.opacity(0.12))
                 VStack(spacing: 6) {
                     ForEach(Array(explore.hot.prefix(5).enumerated()), id: \.element.id) { i, e in
                         Button { play(i) } label: { AggHotRow(entry: e, index: i, playing: player.current?.id == e.song.id, compact: true) }
@@ -489,12 +489,12 @@ struct AggHotCard: View {
                         Text("查看全部 \(explore.hot.count) 首").font(.system(size: 13, weight: .semibold))
                         Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold))
                     }
-                    .foregroundStyle(.cyan).frame(maxWidth: .infinity)
+                    .foregroundStyle(BaoziTheme.pink).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.plain)
             } else if explore.hotLoading {
                 HStack(spacing: 8) { ProgressView().controlSize(.small); Text("正在合并各家热歌榜…").font(.system(size: 13)) }
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.6))
             }
             if let e = explore.hotError {
                 HStack(spacing: 8) {
@@ -543,12 +543,12 @@ private struct AggHotList: View {
         LazyVStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 Text("上榜家数越多、名次越靠前排越前。色点旁的数字是那家榜上的名次。")
-                    .font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.5))
+                    .font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                 Spacer(minLength: 6)
                 Button { play(0) } label: {
                     Label("全部播放", systemImage: "play.fill").font(.system(size: 13, weight: .bold))
                         .padding(.horizontal, 14).frame(height: 34)
-                        .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                        .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                 }
                 .buttonStyle(.plain).disabled(explore.hot.isEmpty)
             }
@@ -556,7 +556,7 @@ private struct AggHotList: View {
             if explore.hot.isEmpty {
                 if explore.hotLoading {
                     HStack(spacing: 8) { ProgressView().controlSize(.small); Text("正在合并各家热歌榜…").font(.system(size: 13)) }
-                        .foregroundStyle(.white.opacity(0.6)).padding(.vertical, 12)
+                        .foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.vertical, 12)
                 } else if let e = explore.hotError {
                     Text(e).font(.system(size: 13)).foregroundStyle(.orange).padding(.vertical, 12)
                 }
@@ -586,19 +586,19 @@ private struct AggHotRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Text("\(index + 1)").font(.system(size: 14, weight: .heavy).monospacedDigit())
-                .foregroundStyle(index < 3 ? .orange : .white.opacity(0.45)).frame(width: 24)
+                .foregroundStyle(index < 3 ? .orange : BaoziTheme.brown.opacity(0.45)).frame(width: 24)
             CoverThumb(url: entry.song.coverURL, size: compact ? 34 : 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.song.title).font(.system(size: compact ? 14 : 15, weight: .semibold)).lineLimit(1)
-                    .foregroundStyle(playing ? .cyan : .white)
-                Text(entry.song.artist).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                    .foregroundStyle(playing ? BaoziTheme.pink : BaoziTheme.brown)
+                Text(entry.song.artist).font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
             }
             Spacer(minLength: 6)
             HStack(spacing: 6) {
                 ForEach(Array(zip(entry.platforms, entry.ranks)), id: \.0) { p, r in
                     HStack(spacing: 2) {
                         Circle().fill(PlatformBrand.color(p)).frame(width: 7, height: 7)
-                        if !compact { Text("\(r)").font(.system(size: 10, weight: .semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.6)) }
+                        if !compact { Text("\(r)").font(.system(size: 10, weight: .semibold).monospacedDigit()).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
                     }
                 }
             }
@@ -611,7 +611,7 @@ private struct AggHotRow: View {
 private struct AggExploreEmpty: View {
     let text: String
     var body: some View {
-        Text(text).font(.footnote).foregroundStyle(.white.opacity(0.55))
+        Text(text).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.55))
             .frame(maxWidth: .infinity).padding(.vertical, 40)
     }
 }

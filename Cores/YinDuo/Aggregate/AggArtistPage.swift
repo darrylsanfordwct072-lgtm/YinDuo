@@ -78,7 +78,7 @@ struct AggArtistPage: View {
             HStack(spacing: 18) {
                 tabButton("") {
                     Text("包子").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
-                        .foregroundStyle(scope.isEmpty ? .white : .white.opacity(0.6))
+                        .foregroundStyle(scope.isEmpty ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.6))
                 }
                 ForEach(core.platforms, id: \.self) { p in
                     tabButton(p) { AggPlatformLabel(platform: p, selected: scope == p) }
@@ -95,7 +95,7 @@ struct AggArtistPage: View {
             if !keyword.isEmpty { search() }
         } label: {
             label().padding(.vertical, 6)
-                .overlay(alignment: .bottom) { if scope == id { Capsule().fill(.white).frame(height: 2).offset(y: 4) } }
+                .overlay(alignment: .bottom) { if scope == id { Capsule().fill(BaoziTheme.brown).frame(height: 2).offset(y: 4) } }
         }
         .buttonStyle(.plain)
     }
@@ -120,7 +120,7 @@ struct AggArtistPage: View {
     }
 
     @ViewBuilder private func searchBlock(_ items: [YDAggArtistItem]) -> some View {
-        if !searchStatus.isEmpty { Text(searchStatus).font(.footnote).foregroundStyle(.white.opacity(0.6)).padding(.top, 10) }
+        if !searchStatus.isEmpty { Text(searchStatus).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.top, 10) }
         AggArtistGrid(items: items, showDots: scope.isEmpty, open: { stack.append(.artist($0)) })
             .padding(.top, 12)
     }
@@ -197,7 +197,7 @@ private struct AggArtistHome: View {
         let errors = (isAggregate ? core.platforms : [scope]).compactMap { p in bridge.followErrors[p].map { (p, $0) } }
         if followed.isEmpty {
             Text(errors.isEmpty ? (bridge.followed.isEmpty ? "加载中…" : "还没关注歌手") : "关注列表没拉到")
-                .font(.footnote).foregroundStyle(.white.opacity(0.6))
+                .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
         } else {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 12) {
@@ -246,9 +246,9 @@ private struct AggArtistHome: View {
                         Button { openOften(a.name) } label: {
                             VStack(spacing: 6) {
                                 CoverThumb(url: a.cover, size: 64, round: true)
-                                    .overlay { if artistOftenOpening == a.name { ProgressView().tint(.white) } }
+                                    .overlay { if artistOftenOpening == a.name { ProgressView().tint(BaoziTheme.brown) } }
                                 Text(a.name).font(.system(size: 12.5, weight: .medium)).lineLimit(1).frame(width: 74)
-                                Text("\(a.count) 首").font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
+                                Text("\(a.count) 首").font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                             }
                         }
                         .buttonStyle(.plain)
@@ -278,14 +278,14 @@ private struct AggArtistHome: View {
         if !isAggregate && !bridge.hasHotList(scope) {
             SectionHeader(title: "热门歌手")
             Text("\(core.name(scope))没有热门歌手榜接口，在上面搜歌手，或看你关注的。")
-                .font(.footnote).foregroundStyle(.white.opacity(0.6))
+                .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
         } else {
             SectionHeader(title: "热门歌手",
                           action: isAggregate && hot.count > 9 ? (artistHotAll ? "收起" : "全部 \(hot.count)") : nil,
                           onAction: { withAnimation(.snappy) { artistHotAll.toggle() } })
             if !isAggregate { filterBar }
             if hot.isEmpty {
-                Text(hotStatus).font(.footnote).foregroundStyle(.white.opacity(0.6))
+                Text(hotStatus).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6))
             } else {
                 if isAggregate, !hotStatus.isEmpty {
                     Text(hotStatus).font(.caption).foregroundStyle(.red.opacity(0.85)).padding(.bottom, 6)
@@ -314,9 +314,9 @@ private struct AggArtistHome: View {
                 ForEach(options) { o in
                     Button { pick(o.id) } label: {
                         Text(o.name).font(.system(size: 13, weight: o.id == selected ? .bold : .medium))
-                            .foregroundStyle(o.id == selected ? .white : .white.opacity(0.65))
+                            .foregroundStyle(o.id == selected ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.65))
                             .padding(.horizontal, 13).frame(height: 30)
-                            .background(Capsule().fill(.white.opacity(o.id == selected ? 0.22 : 0.07)))
+                            .background(Capsule().fill(BaoziTheme.brown.opacity(o.id == selected ? 0.22 : 0.07)))
                     }
                     .buttonStyle(.plain)
                 }
@@ -470,13 +470,13 @@ struct AggArtistDetailView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(detail?.artist.name ?? item.name).font(.system(size: 24, weight: .heavy)).lineLimit(2)
                 if let brief = detail?.brief, !brief.isEmpty {
-                    Text(brief).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6)).lineLimit(2)
+                    Text(brief).font(.system(size: 11.5)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(2)
                 }
                 HStack(spacing: 8) {
                     Button { play(0) } label: {
                         Label("播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                             .padding(.horizontal, 14).frame(height: 36)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                     }
                     .buttonStyle(.plain).disabled(songs.isEmpty)
                     followButton
@@ -495,7 +495,7 @@ struct AggArtistDetailView: View {
             }
             .font(.system(size: 14, weight: .bold))
             .padding(.horizontal, 14).frame(height: 36)
-            .liquidGlass(Capsule(), interactive: true, tint: on ? .white.opacity(0.12) : .pink.opacity(0.35))
+            .liquidGlass(Capsule(), interactive: true, tint: on ? BaoziTheme.brown.opacity(0.12) : .pink.opacity(0.35))
         }
         .buttonStyle(.plain).disabled(following || followPlatforms.isEmpty)
     }
@@ -514,9 +514,9 @@ struct AggArtistDetailView: View {
                             Text(Platform(rawValue: p)?.name ?? p).font(.system(size: 13, weight: p == item.provider ? .bold : .medium))
                             if followedOn.contains(p) { Image(systemName: "heart.fill").font(.system(size: 9)).foregroundStyle(.pink) }
                         }
-                        .foregroundStyle(p == item.provider ? .white : .white.opacity(0.65))
+                        .foregroundStyle(p == item.provider ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.65))
                         .padding(.horizontal, 12).frame(height: 30)
-                        .background(Capsule().fill(.white.opacity(p == item.provider ? 0.22 : 0.07)))
+                        .background(Capsule().fill(BaoziTheme.brown.opacity(p == item.provider ? 0.22 : 0.07)))
                         .overlay(Capsule().stroke(followResult[p].map { $0.isEmpty ? Color.clear : Color.red } ?? .clear, lineWidth: 1.5))
                     }
                     .buttonStyle(.plain)
@@ -535,7 +535,7 @@ struct AggArtistDetailView: View {
 
     @ViewBuilder private var songsBlock: some View {
         SectionHeader(title: songs.isEmpty ? "热门歌曲" : "热门歌曲 · \(songs.count)")
-        if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)) }
+        if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
         ForEach(Array(songs.prefix(50).enumerated()), id: \.element.id) { i, s in
             Button { play(i) } label: { SongRow(song: s, index: i, playing: player.current?.id == s.id) }
                 .buttonStyle(.plain)
@@ -554,7 +554,7 @@ struct AggArtistDetailView: View {
                                 CoverThumb(url: a.coverURL, size: 104)
                                 Text(a.name).font(.system(size: 12.5, weight: .medium)).lineLimit(1).frame(width: 104, alignment: .leading)
                                 Text([a.year, a.size > 0 ? "\(a.size) 首" : ""].filter { !$0.isEmpty }.joined(separator: " · "))
-                                    .font(.system(size: 11)).foregroundStyle(.white.opacity(0.5))
+                                    .font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                             }
                         }
                         .buttonStyle(.plain)
@@ -660,19 +660,19 @@ struct AggArtistAlbumView: View {
                     HStack(spacing: 5) {
                         Circle().fill(PlatformBrand.color(album.provider)).frame(width: 7, height: 7)
                         Text([Platform(rawValue: album.provider)?.name ?? "", album.year].filter { !$0.isEmpty }.joined(separator: " · "))
-                            .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
+                            .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     }
                     Button { if !songs.isEmpty { player.playList(songs, start: 0, name: album.name); played() } } label: {
                         Label("播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                             .padding(.horizontal, 14).frame(height: 36)
-                            .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                            .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                     }
                     .buttonStyle(.plain).disabled(songs.isEmpty)
                 }
             }
             .padding(.vertical, 8)
             SectionHeader(title: "曲目")
-            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)) }
+            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
             ForEach(Array(songs.enumerated()), id: \.element.id) { i, s in
                 Button { player.playList(songs, start: i, name: album.name); played() } label: {
                     SongRow(song: s, index: i, playing: player.current?.id == s.id)

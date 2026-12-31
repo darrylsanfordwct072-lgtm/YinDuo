@@ -103,7 +103,7 @@ struct AggMinePage: View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
             tile(.liked, icon: "heart.fill", tint: .pink, value: likedTotal > 0 ? "\(likedTotal) 首" : "")
             tile(.recent, icon: "clock.fill", tint: .orange, value: mine.recent.isEmpty ? "" : "\(mine.recent.count) 首")
-            tile(.downloads, icon: "arrow.down.circle.fill", tint: .cyan,
+            tile(.downloads, icon: "arrow.down.circle.fill", tint: BaoziTheme.pink,
                  value: !dl.tasks.isEmpty ? "下载中 \(dl.tasks.count)" : dl.downloadedCount > 0 ? "\(dl.downloadedCount) 首" : "")
             tile(.collections, icon: "square.stack.fill", tint: .purple,
                  value: mine.albums.count + mine.artists.count > 0 ? "\(mine.albums.count + mine.artists.count) 个" : "")
@@ -118,7 +118,7 @@ struct AggMinePage: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(r.title).font(.system(size: 16, weight: .bold))
                     Spacer(minLength: 4)
-                    Text(value).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                    Text(value).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                 }
             }
             .padding(14).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
@@ -148,7 +148,7 @@ struct AggMinePage: View {
         let loading = mine.sections.contains { $0.loading }
         HStack(spacing: 8) {
             Text("歌单").font(.system(size: 17, weight: .bold))
-            if loading { ProgressView().controlSize(.small).tint(.white) }
+            if loading { ProgressView().controlSize(.small).tint(BaoziTheme.brown) }
             Spacer()
         }
         .padding(.top, 18).padding(.bottom, 8)
@@ -170,8 +170,8 @@ struct AggMinePage: View {
                     VStack(spacing: 6) {
                         Color.clear.aspectRatio(1, contentMode: .fit)
                             .liquidGlass(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                            .overlay(Image(systemName: wallAll ? "chevron.up" : "square.grid.3x3.fill").font(.title2).foregroundStyle(.cyan))
-                        Text(wallAll ? "收起" : "全部 \(lists.count) 个").font(.system(size: 12, weight: .semibold)).foregroundStyle(.cyan)
+                            .overlay(Image(systemName: wallAll ? "chevron.up" : "square.grid.3x3.fill").font(.title2).foregroundStyle(BaoziTheme.pink))
+                        Text(wallAll ? "收起" : "全部 \(lists.count) 个").font(.system(size: 12, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
@@ -181,7 +181,7 @@ struct AggMinePage: View {
         }
         if lists.isEmpty && !loading {
             Text(mine.sections.compactMap(\.error).first.map { "加载失败：\($0)，下拉重试" } ?? "还没有歌单")
-                .font(.footnote).foregroundStyle(.white.opacity(0.55)).padding(.vertical, 10)
+                .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.55)).padding(.vertical, 10)
         }
     }
 
@@ -193,8 +193,8 @@ struct AggMinePage: View {
                 Text(name).font(.system(size: 13, weight: .semibold))
             }
             .padding(.horizontal, 12).frame(height: 30)
-            .liquidGlass(Capsule(), interactive: true, tint: on ? .cyan.opacity(0.4) : nil)
-            .foregroundStyle(on ? .white : .white.opacity(0.7))
+            .liquidGlass(Capsule(), interactive: true, tint: on ? BaoziTheme.pink.opacity(0.4) : nil)
+            .foregroundStyle(on ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.7))
         }
         .buttonStyle(.plain)
     }
@@ -224,22 +224,22 @@ struct AggMinePage: View {
             VStack(spacing: 0) {
                 accountsHeader
                 #if !targetEnvironment(macCatalyst)
-                Divider().overlay(.white.opacity(0.1)).padding(.leading, 16)
+                Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 16)
                 LanLoginEntryRow()
                 #endif
                 if accountsShown {
-                    Divider().overlay(.white.opacity(0.1)).padding(.leading, 16)
+                    Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 16)
                     ForEach(core.order, id: \.self) { p in
                         accountRow(p)
                         if loginOpen == p && !core.isLoggedIn(p) {
                             Group {
-                                if p == "qishui" { QRLoginPane().colorScheme(.dark) }
+                                if p == "qishui" { QRLoginPane().colorScheme(.light) }
                                 else if p == "qq" { QQLoginPane() }
                                 else if let platform = Platform(rawValue: p) { PlatformQRPane(platform: platform) }
                             }
                             .padding(.bottom, 14).transition(.opacity)
                         }
-                        if p != core.order.last { Divider().overlay(.white.opacity(0.1)).padding(.leading, 38) }
+                        if p != core.order.last { Divider().overlay(BaoziTheme.brown.opacity(0.1)).padding(.leading, 38) }
                     }
                 }
             }
@@ -262,8 +262,8 @@ struct AggMinePage: View {
                     .font(.system(size: 15, weight: .semibold))
                 Spacer()
                 Text(core.platforms.map { Platform(rawValue: $0)?.name ?? $0 }.joined(separator: " › "))
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
-                Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     .rotationEffect(.degrees(accountsShown ? 180 : 0))
             }
             .padding(.horizontal, 16).frame(height: 48).contentShape(Rectangle())
@@ -275,12 +275,12 @@ struct AggMinePage: View {
         let logged = core.isLoggedIn(p)
         return HStack(spacing: 12) {
             Text("\(core.rank(p) + 1)").font(.system(size: 12, weight: .bold).monospacedDigit())
-                .foregroundStyle(.white.opacity(0.4)).frame(width: 14)
+                .foregroundStyle(BaoziTheme.brown.opacity(0.4)).frame(width: 14)
             Circle().fill(PlatformBrand.color(p)).frame(width: 10, height: 10)
             VStack(alignment: .leading, spacing: 2) {
                 Text(PlatformBrand.name(p)).font(.system(size: 15, weight: .semibold))
                 if let name = core.nickname(p) {
-                    Text(name).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    Text(name).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
                 }
             }
             Spacer(minLength: 6)
@@ -291,19 +291,19 @@ struct AggMinePage: View {
                     Button("退出登录", role: .destructive) {
                         Task { try? await core.signOutAndPurge(p) }   // 汽水也要删掉核心账号表里存的那份
                     }
-                } label: { Image(systemName: "ellipsis.circle").foregroundStyle(.white.opacity(0.7)) }
+                } label: { Image(systemName: "ellipsis.circle").foregroundStyle(BaoziTheme.brown.opacity(0.7)) }
             } else {
                 Button(loginOpen == p ? "收起" : (p == "qishui" || p == "qq" ? "登录" : "扫码登录")) { withAnimation(.snappy) { loginOpen = loginOpen == p ? nil : p } }
                     .font(.system(size: 13, weight: .semibold)).buttonStyle(.plain).foregroundStyle(PlatformBrand.color(p))
             }
             Image(systemName: "line.3.horizontal").font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.45)).frame(width: 28, height: 40).contentShape(Rectangle())
+                .foregroundStyle(BaoziTheme.brown.opacity(0.45)).frame(width: 28, height: 40).contentShape(Rectangle())
                 .draggable(p) {
                     HStack(spacing: 8) {
                         Circle().fill(PlatformBrand.color(p)).frame(width: 10, height: 10)
                         Text(PlatformBrand.name(p)).font(.system(size: 14, weight: .semibold))
                     }
-                    .padding(.horizontal, 12).padding(.vertical, 8).background(.ultraThinMaterial, in: Capsule())
+                    .padding(.horizontal, 12).padding(.vertical, 8).background(Color.white.opacity(0.72), in: Capsule())
                 }
         }
         .padding(.leading, 12).padding(.trailing, 8).frame(height: 52)
@@ -319,14 +319,14 @@ struct AggMinePage: View {
 
     @ViewBuilder private var recentPage: some View {
         if mine.recent.isEmpty {
-            Text("还没有播放记录").font(.footnote).foregroundStyle(.white.opacity(0.55)).padding(.vertical, 14)
+            Text("还没有播放记录").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.55)).padding(.vertical, 14)
         } else {
             HStack {
                 Text(mine.recentIsLocal ? "\(mine.recent.count) 首" : "\(mine.recent.count) 首 · 各平台记录")
-                    .font(.system(size: 13)).foregroundStyle(.white.opacity(0.6))
+                    .font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                 Spacer()
                 Button("全部播放") { play(mine.recent, 0) }
-                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan).buttonStyle(.plain)
+                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.pink).buttonStyle(.plain)
             }
             .padding(.vertical, 8)
             LazyVStack(spacing: 0) {
@@ -357,14 +357,14 @@ struct AggMinePage: View {
             }
             .pickerStyle(.segmented).frame(width: 200)
             Spacer()
-            if mine.collectionsLoading { ProgressView().controlSize(.small).tint(.white) }
+            if mine.collectionsLoading { ProgressView().controlSize(.small).tint(BaoziTheme.brown) }
         }
         .padding(.vertical, 8)
         LazyVStack(spacing: 0) {
             ForEach(items) { collectionRow($0) }
             if items.isEmpty && !mine.collectionsLoading {
                 Text(collectionTab == 0 ? "还没收藏专辑" : "还没关注歌手").font(.footnote)
-                    .foregroundStyle(.white.opacity(0.55)).padding(.vertical, 14)
+                    .foregroundStyle(BaoziTheme.brown.opacity(0.55)).padding(.vertical, 14)
             }
         }
     }
@@ -376,12 +376,12 @@ struct AggMinePage: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(l.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                     if !l.subtitle.isEmpty {
-                        Text(l.subtitle).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                        Text(l.subtitle).font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.55)).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 6)
                 PlatformDots(lit: l.platforms.compactMap(Platform.init(rawValue:)))
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.35))
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.35))
             }
             .padding(.horizontal, 12).padding(.vertical, 5).contentShape(Rectangle())
         }
@@ -410,13 +410,13 @@ struct AggMineListDetail: View {
                         PlatformDots(lit: list.platforms.compactMap(Platform.init(rawValue:)))
                         Text([PlatformBrand.name(list.platform), songs.isEmpty ? "" : "\(songs.count) 首"]
                             .filter { !$0.isEmpty }.joined(separator: " · "))
-                            .font(.caption).foregroundStyle(.white.opacity(0.6))
+                            .font(.caption).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     }
                     HStack(spacing: 8) {
                         Button { play(0) } label: {
                             Label("全部播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                                 .padding(.horizontal, 16).frame(height: 38)
-                                .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                                .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                         }
                         .buttonStyle(.plain).disabled(songs.isEmpty)
                         Button { withAnimation(.snappy) { selecting.toggle(); queued = nil } } label: {
@@ -432,9 +432,9 @@ struct AggMineListDetail: View {
             .padding(.vertical, 8)
             if let queued {
                 Text(queued > 0 ? "已加入下载 \(queued) 首，到「我的 › 已下载」看进度" : "没有能下载的歌")
-                    .font(.system(size: 12)).foregroundStyle(.cyan).padding(.bottom, 6)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.pink).padding(.bottom, 6)
             }
-            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(.white.opacity(0.6)).padding(.top, 12) }
+            if songs.isEmpty { Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.6)).padding(.top, 12) }
             if selecting, !songs.isEmpty {
                 AggDownloadSelect(songs: songs, list: list) { n in
                     withAnimation(.snappy) { selecting = false; queued = n > 0 ? n : nil }
@@ -488,12 +488,12 @@ struct AggMergedLiked: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 PlatformDots(lit: lists.compactMap { Platform(rawValue: $0.platform) })
-                Text(songs.isEmpty ? status : "\(songs.count) 首").font(.system(size: 13)).foregroundStyle(.white.opacity(0.6))
+                Text(songs.isEmpty ? status : "\(songs.count) 首").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                 Spacer()
                 Button { play(0) } label: {
                     Label("全部播放", systemImage: "play.fill").font(.system(size: 14, weight: .bold))
                         .padding(.horizontal, 16).frame(height: 36)
-                        .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(0.4))
+                        .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(0.4))
                 }
                 .buttonStyle(.plain).disabled(songs.isEmpty)
                 .accessibilityIdentifier("likedPlayAll")

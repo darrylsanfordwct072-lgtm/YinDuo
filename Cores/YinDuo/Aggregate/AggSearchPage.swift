@@ -94,10 +94,10 @@ struct AggSearchPage: View {
                     Button("全部清空") { history.clear(); editingHistory = false }
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(.red.opacity(0.9))
                     Button("完成") { editingHistory = false }
-                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan).padding(.leading, 12)
+                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.pink).padding(.leading, 12)
                 } else {
                     Button { editingHistory = true } label: { Image(systemName: "trash").font(.system(size: 14)) }
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(BaoziTheme.brown.opacity(0.6))
                 }
             }
             .padding(.top, 14).padding(.bottom, 8)
@@ -116,7 +116,7 @@ struct AggSearchPage: View {
         SectionHeader(title: scope.isEmpty ? "热门搜索 · 各家合并" : "热门搜索")
         if words.isEmpty {
             Text(hotWords[scope] == nil ? "加载中…" : "这家暂时没给热搜词")
-                .font(.footnote).foregroundStyle(.white.opacity(0.5))
+                .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5))
         } else {
             let columns = [GridItem(.flexible(), spacing: 10, alignment: .leading), GridItem(.flexible(), spacing: 10, alignment: .leading)]
             LazyVGrid(columns: columns, alignment: .leading, spacing: 2) {
@@ -124,7 +124,7 @@ struct AggSearchPage: View {
                     Button { aggSearchRun(w.text) } label: {
                         HStack(spacing: 8) {
                             Text("\(i + 1)").font(.system(size: 14, weight: .heavy).monospacedDigit())
-                                .foregroundStyle(i < 3 ? Color.orange : .white.opacity(0.4)).frame(width: 20, alignment: .leading)
+                                .foregroundStyle(i < 3 ? Color.orange : BaoziTheme.brown.opacity(0.4)).frame(width: 20, alignment: .leading)
                             Text(w.text).font(.system(size: 14, weight: i < 3 ? .semibold : .regular)).lineLimit(1)
                             if scope.isEmpty { AggSearchDots(platforms: w.platforms, size: 6) }
                             Spacer(minLength: 0)
@@ -155,7 +155,7 @@ struct AggSearchPage: View {
             Button { Task { await aggLoadCharts(p, force: true) } } label: {
                 Label("\(err)，点这里重试", systemImage: "arrow.clockwise").font(.footnote)
             }
-            .buttonStyle(.plain).foregroundStyle(.white.opacity(0.6))
+            .buttonStyle(.plain).foregroundStyle(BaoziTheme.brown.opacity(0.6))
         } else if let list = charts[p], !list.isEmpty {
             let pick = min(chartPick[p] ?? 0, list.count - 1)
             ScrollView(.horizontal) {
@@ -164,7 +164,7 @@ struct AggSearchPage: View {
                         Button { chartPick[p] = i } label: {
                             Text(c.name).font(.system(size: 13, weight: i == pick ? .bold : .medium)).lineLimit(1)
                                 .padding(.horizontal, 12).frame(height: 30)
-                                .foregroundStyle(i == pick ? .white : .white.opacity(0.7))
+                                .foregroundStyle(i == pick ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.7))
                                 .liquidGlass(Capsule(), interactive: true, tint: i == pick ? PlatformBrand.color(p).opacity(0.45) : nil)
                         }
                         .buttonStyle(.plain)
@@ -186,13 +186,13 @@ struct AggSearchPage: View {
                     }
                 }
                 .padding(.top, 6)
-                if songs.isEmpty { Text("这个榜暂时没拉到歌").font(.footnote).foregroundStyle(.white.opacity(0.5)).padding(.top, 8) }
+                if songs.isEmpty { Text("这个榜暂时没拉到歌").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.top, 8) }
             } else {
                 ProgressView().frame(maxWidth: .infinity).padding(.vertical, 18)
                     .task(id: chart.id) { await aggLoadChartSongs(chart) }
             }
         } else if charts[p] != nil {
-            Text("这家没有榜单").font(.footnote).foregroundStyle(.white.opacity(0.5))
+            Text("这家没有榜单").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5))
         } else {
             ProgressView().frame(maxWidth: .infinity).padding(.vertical, 18)
         }
@@ -214,31 +214,31 @@ struct AggSearchPage: View {
     private func aggSuggestRow(text: String, platforms: [String], bold: Bool) -> some View {
         Button { aggSearchRun(text) } label: {
             HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundStyle(.white.opacity(0.45))
+                Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                 Text(text).font(.system(size: 15, weight: bold ? .semibold : .regular)).lineLimit(1)
-                    .foregroundStyle(bold ? .cyan : .white)
+                    .foregroundStyle(bold ? BaoziTheme.pink : BaoziTheme.brown)
                 Spacer()
                 AggSearchDots(platforms: platforms, size: 6)
-                Image(systemName: "arrow.up.left").font(.system(size: 12)).foregroundStyle(.white.opacity(0.35))
+                Image(systemName: "arrow.up.left").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.35))
             }
             .frame(height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.08)).frame(height: 0.5) }
+        .overlay(alignment: .bottom) { Rectangle().fill(BaoziTheme.brown.opacity(0.08)).frame(height: 0.5) }
     }
 
     @ViewBuilder private var aggResultList: some View {
         if !status.isEmpty {
-            Text(status).font(.footnote).foregroundStyle(.white.opacity(0.55)).padding(.top, 8)
+            Text(status).font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.55)).padding(.top, 8)
         }
         if !results.isEmpty {
             HStack(spacing: 6) {
                 if scope.isEmpty {
-                    Text("色点 = 哪几家有 · 小标 = 已知最高音质").font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
+                    Text("色点 = 哪几家有 · 小标 = 已知最高音质").font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.45))
                 }
                 Spacer()
                 Button("全部播放") { aggPlay(results, 0, "搜索 · \(query)") }
-                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan)
+                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.pink)
             }
             .padding(.top, 4)
         }
@@ -382,7 +382,7 @@ struct AggScopeTabs: View {
                         Image(systemName: "square.stack.3d.up.fill").font(.system(size: 11, weight: .bold))
                         Text("包子").font(.system(size: 14, weight: scope.isEmpty ? .bold : .medium))
                     }
-                    .foregroundStyle(scope.isEmpty ? .white : .white.opacity(0.6))
+                    .foregroundStyle(scope.isEmpty ? BaoziTheme.brown : BaoziTheme.brown.opacity(0.6))
                 }
                 ForEach(core.platforms, id: \.self) { p in
                     button(p) { AggPlatformLabel(platform: p, selected: scope == p) }
@@ -401,7 +401,7 @@ struct AggScopeTabs: View {
         } label: {
             label().padding(.vertical, 6)
                 .overlay(alignment: .bottom) {
-                    if scope == id { Capsule().fill(id.isEmpty ? .white : PlatformBrand.color(id)).frame(height: 2.5).offset(y: 4) }
+                    if scope == id { Capsule().fill(id.isEmpty ? BaoziTheme.brown : PlatformBrand.color(id)).frame(height: 2.5).offset(y: 4) }
                 }
         }
         .buttonStyle(.plain)
@@ -419,18 +419,18 @@ struct AggSearchSongRow: View {
         HStack(spacing: 12) {
             if let index {
                 Text("\(index + 1)").font(.system(size: 14, weight: .heavy).monospacedDigit())
-                    .foregroundStyle(index < 3 ? Color.orange : .white.opacity(0.45)).frame(width: 22)
+                    .foregroundStyle(index < 3 ? Color.orange : BaoziTheme.brown.opacity(0.45)).frame(width: 22)
             }
             CoverThumb(url: item.song.coverURL, size: 46)
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.song.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                    .foregroundStyle(playing ? .cyan : .white)
+                    .foregroundStyle(playing ? BaoziTheme.pink : BaoziTheme.brown)
                 Text(item.song.album.isEmpty ? item.song.artist : "\(item.song.artist) · \(item.song.album)")
-                    .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    .font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.6)).lineLimit(1)
                 AggOfflineNote(state: state)
             }
             Spacer(minLength: 6)
-            if playing { Image(systemName: "waveform").foregroundStyle(.cyan).symbolEffect(.variableColor.iterative) }
+            if playing { Image(systemName: "waveform").foregroundStyle(BaoziTheme.pink).symbolEffect(.variableColor.iterative) }
             VStack(alignment: .trailing, spacing: 5) {
                 if let q = item.quality { AggSearchQualityTag(quality: q, withPlatform: showDots && item.platforms.count > 1) }
                 if showDots { AggSearchDots(platforms: item.platforms) }
@@ -450,9 +450,9 @@ struct AggSearchQualityTag: View {
     var body: some View {
         Text(withPlatform ? "\(quality.title) · \(Platform(rawValue: quality.platform)?.name ?? quality.platform)" : quality.title)
             .font(.system(size: 9.5, weight: .bold))
-            .foregroundStyle(quality.isLossless ? .yellow : .white.opacity(0.85))
+            .foregroundStyle(quality.isLossless ? .yellow : BaoziTheme.brown.opacity(0.85))
             .padding(.horizontal, 5).padding(.vertical, 2)
-            .overlay(RoundedRectangle(cornerRadius: 4).stroke(.white.opacity(0.35), lineWidth: 0.8))
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(BaoziTheme.brown.opacity(0.35), lineWidth: 0.8))
             .fixedSize()
     }
 }
@@ -479,7 +479,7 @@ struct AggSearchChip: View {
         Button(action: tap) {
             HStack(spacing: 5) {
                 Text(text).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                if deletable { Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(.white.opacity(0.6)) }
+                if deletable { Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(BaoziTheme.brown.opacity(0.6)) }
             }
             .padding(.horizontal, 12).frame(height: 30)
             .liquidGlass(Capsule(), interactive: true)

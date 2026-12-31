@@ -16,10 +16,10 @@ struct DownloadBadge: View {
     @ObservedObject private var dl = YDDownload.shared
     var body: some View {
         if dl.isDownloaded(song) {
-            Image(systemName: "arrow.down.circle.fill").font(.system(size: 13)).foregroundStyle(.cyan.opacity(0.9))
+            Image(systemName: "arrow.down.circle.fill").font(.system(size: 13)).foregroundStyle(BaoziTheme.pink.opacity(0.9))
                 .accessibilityLabel("已下载")
         } else if dl.isPending(song) {
-            Image(systemName: "arrow.down.circle.dotted").font(.system(size: 13)).foregroundStyle(.white.opacity(0.55))
+            Image(systemName: "arrow.down.circle.dotted").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.55))
                 .accessibilityLabel("下载中")
         }
     }
@@ -31,7 +31,7 @@ struct DownloadNoteLine: View {
     @ObservedObject private var dl = YDDownload.shared
     var body: some View {
         if let n = dl.note(song), !n.text.isEmpty {
-            Text(n.text).font(.system(size: 11)).foregroundStyle(n.platform.isEmpty ? .orange : .white.opacity(0.5)).lineLimit(1)
+            Text(n.text).font(.system(size: 11)).foregroundStyle(n.platform.isEmpty ? .orange : BaoziTheme.brown.opacity(0.5)).lineLimit(1)
         }
     }
 }
@@ -69,7 +69,7 @@ struct AggDownloadButton: View {
                 Text(dl.isDownloaded(song) ? "已下载" : dl.isPending(song) ? "下载中" : "下载")
             }
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(dl.isDownloaded(song) ? .cyan : .white.opacity(0.8))
+            .foregroundStyle(dl.isDownloaded(song) ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.8))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("albumDownload")
@@ -104,9 +104,9 @@ struct AggDownloadSelect: View {
                 }
                 Button("反选") { picked = Set(songs.map(\.id)).subtracting(picked) }
                 Spacer()
-                Button("取消") { done(0) }.foregroundStyle(.white.opacity(0.7))
+                Button("取消") { done(0) }.foregroundStyle(BaoziTheme.brown.opacity(0.7))
             }
-            .font(.system(size: 14, weight: .semibold)).foregroundStyle(.cyan).buttonStyle(.plain)
+            .font(.system(size: 14, weight: .semibold)).foregroundStyle(BaoziTheme.pink).buttonStyle(.plain)
             Button {
                 let go = chosen
                 Task {
@@ -116,7 +116,7 @@ struct AggDownloadSelect: View {
             } label: {
                 Text(chosen.isEmpty ? "选择要下载的歌" : "下载已选 \(chosen.count) 首 · 约 \(YDDownload.sizeText(bytes))")
                     .font(.system(size: 15, weight: .bold)).frame(maxWidth: .infinity).frame(height: 44)
-                    .liquidGlass(Capsule(), interactive: true, tint: .cyan.opacity(chosen.isEmpty ? 0.1 : 0.45))
+                    .liquidGlass(Capsule(), interactive: true, tint: BaoziTheme.pink.opacity(chosen.isEmpty ? 0.1 : 0.45))
             }
             .buttonStyle(.plain).disabled(chosen.isEmpty)
             .accessibilityIdentifier("downloadConfirm")
@@ -125,7 +125,7 @@ struct AggDownloadSelect: View {
                     Button { toggle(s) } label: {
                         HStack(spacing: 10) {
                             Image(systemName: picked.contains(s.id) ? "checkmark.circle.fill" : "circle")
-                                .font(.system(size: 20)).foregroundStyle(picked.contains(s.id) ? .cyan : .white.opacity(0.4))
+                                .font(.system(size: 20)).foregroundStyle(picked.contains(s.id) ? BaoziTheme.pink : BaoziTheme.brown.opacity(0.4))
                             SongRow(song: s)
                         }
                     }
@@ -156,7 +156,7 @@ struct AggDownloadsPage: View {
                 Task { if tasks.contains(where: { !$0.paused }) { await dl.pauseAll() } else { await dl.resumeAll() } }
             }
             if tasks.isEmpty {
-                Text("没有正在下载的歌").font(.footnote).foregroundStyle(.white.opacity(0.5)).padding(.vertical, 6)
+                Text("没有正在下载的歌").font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.vertical, 6)
             }
             ForEach(tasks) { taskRow($0) }
 
@@ -164,15 +164,15 @@ struct AggDownloadsPage: View {
                           action: dl.downloadedCount == 0 ? nil : "全部删除") { confirmClear = true }
             if dl.downloadedCount == 0 {
                 Text("还没有下载的歌。在歌单里点「下载」多选，或长按一首歌选「下载」。")
-                    .font(.footnote).foregroundStyle(.white.opacity(0.5)).padding(.vertical, 6)
+                    .font(.footnote).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.vertical, 6)
             }
             ForEach(dl.groups) { g in
                 HStack {
                     Text(g.name).font(.system(size: 15, weight: .semibold))
-                    Text("\(g.songs.count) 首 · \(YDDownload.sizeText(g.bytes))").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5))
+                    Text("\(g.songs.count) 首 · \(YDDownload.sizeText(g.bytes))").font(.system(size: 12)).foregroundStyle(BaoziTheme.brown.opacity(0.5))
                     Spacer()
                     Button("播放") { play(g.songs.map(\.song), name: g.name) }
-                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan).buttonStyle(.plain)
+                        .font(.system(size: 13, weight: .semibold)).foregroundStyle(BaoziTheme.pink).buttonStyle(.plain)
                 }
                 .padding(.top, 12).padding(.bottom, 4)
                 ForEach(g.songs) { item in doneRow(item, group: g) }
@@ -190,11 +190,11 @@ struct AggDownloadsPage: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(t.title).font(.system(size: 14, weight: .semibold)).lineLimit(1)
                 if t.expected > 0, !t.failed {
-                    ProgressView(value: Double(t.received), total: Double(t.expected)).tint(.cyan)
+                    ProgressView(value: Double(t.received), total: Double(t.expected)).tint(BaoziTheme.pink)
                 }
                 Text(t.expected > 0 && !t.failed ? "\(t.status) · \(YDDownload.sizeText(t.received)) / \(YDDownload.sizeText(t.expected))"
                                                  : (t.error ?? t.status))
-                    .font(.system(size: 11)).foregroundStyle(t.failed ? .orange : .white.opacity(0.55)).lineLimit(2)
+                    .font(.system(size: 11)).foregroundStyle(t.failed ? .orange : BaoziTheme.brown.opacity(0.55)).lineLimit(2)
             }
             Spacer(minLength: 6)
             Button { Task { if t.canResume { await dl.resume(t.id) } else { await dl.pause(t.id) } } } label: {
@@ -216,12 +216,12 @@ struct AggDownloadsPage: View {
                     SongRow(song: item.song, playing: player.current?.id == item.song.id)
                     Text([item.quality, item.format.uppercased(), YDDownload.sizeText(item.bytes), item.note]
                         .filter { !$0.isEmpty && $0 != "—" }.joined(separator: " · "))
-                        .font(.system(size: 11)).foregroundStyle(.white.opacity(0.5)).padding(.leading, 58).padding(.bottom, 4)
+                        .font(.system(size: 11)).foregroundStyle(BaoziTheme.brown.opacity(0.5)).padding(.leading, 58).padding(.bottom, 4)
                 }
             }
             .buttonStyle(.plain)
             Button { Task { await dl.delete(trackIDs: [item.id]) } } label: {
-                Image(systemName: "trash").font(.system(size: 13)).foregroundStyle(.white.opacity(0.6))
+                Image(systemName: "trash").font(.system(size: 13)).foregroundStyle(BaoziTheme.brown.opacity(0.6))
                     .frame(width: 34, height: 34).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
