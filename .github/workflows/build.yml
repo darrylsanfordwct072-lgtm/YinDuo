@@ -34,13 +34,31 @@ jobs:
         run: |
           curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/xcodegen.zip
           unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
-          ls -R /tmp/xcodegen-dist | head -n 50
           if [ -f /tmp/xcodegen-dist/xcodegen/install.sh ]; then
             (cd /tmp/xcodegen-dist/xcodegen && ./install.sh)
           fi
-          which xcodegen || export PATH="/tmp/xcodegen-dist/xcodegen/bin:$PATH"
           echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
           xcodegen --version || /tmp/xcodegen-dist/xcodegen/bin/xcodegen --version
+
+      - name: Patch type-check-heavy expression
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('Packages/PondKit/Sources/PondKit/Rendering/FishMaterial.swift')
+          lines = p.read_text().splitlines()
+          out = []
+          for line in lines:
+              if 'let headRight = hr' in line:
+                  indent = line[:len(line) - len(line.lstrip())]
+                  out.append(indent + 'let leftSum: Float = hw[..<(W / 2)].reduce(0, +)')
+                  out.append(indent + 'let rightSum: Float = hw[(W / 2)...].reduce(0, +)')
+                  out.append(indent + 'let headRight: Bool = hr ?? (leftSum < rightSum)')
+              else:
+                  out.append(line)
+          p.write_text('\n'.join(out) + '\n')
+          print('patched', p)
+          PY
+          grep -n "headRight" Packages/PondKit/Sources/PondKit/Rendering/FishMaterial.swift
 
       - name: Generate Xcode project
         run: ./scripts/gen-project.sh
@@ -48,7 +66,7 @@ jobs:
       - name: Build for iOS (unsigned, Debug)
         run: |
           set -o pipefail
-          xcodebuild \
+          xcodebuild -quiet \
             -project YinDuo.xcodeproj \
             -scheme YinDuo \
             -configuration Debug \
@@ -60,6 +78,7 @@ jobs:
             SWIFT_OPTIMIZATION_LEVEL=-Onone \
             SWIFT_COMPILATION_MODE=singlefile \
             GCC_OPTIMIZATION_LEVEL=0 \
+            OTHER_SWIFT_FLAGS='-Xfrontend -solver-expression-time-threshold=10000' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY='' \
@@ -68,7 +87,9 @@ jobs:
 
       - name: Show errors on failure
         if: failure()
-        run: grep -E "error:|BUILD FAILED" build.log | head -n 100 || true
+        run: |
+          grep -E "error:" build.log | head -n 50 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -n 50 build.log
 
       - name: Package IPA
         run: |
