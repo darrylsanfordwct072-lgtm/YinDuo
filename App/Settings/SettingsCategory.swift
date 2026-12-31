@@ -37,7 +37,7 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
         case .play: Color(red: 0.98, green: 0.36, blue: 0.42)
         case .downloads: Color(red: 0.22, green: 0.62, blue: 1.0)
         case .storage: Color(red: 0.55, green: 0.58, blue: 0.64)
-        case .pond: Color(red: 0.12, green: 0.74, blue: 0.86)
+        case .pond: Color(red: 1.0, green: 0.62, blue: 0.38)
         case .lyrics: Color(red: 0.62, green: 0.42, blue: 1.0)
         case .notices: Color(red: 1.0, green: 0.58, blue: 0.16)
         case .about: Color(red: 0.24, green: 0.78, blue: 0.48)
@@ -103,8 +103,8 @@ struct AppIconImage: View {
             if let img = Self.image { Image(uiImage: img).resizable().scaledToFill() }
             else {
                 ZStack {
-                    Color(red: 0.06, green: 0.13, blue: 0.24)
-                    Image(systemName: "music.note").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(.cyan)
+                    Color(red: 0.28, green: 0.17, blue: 0.11)
+                    Image(systemName: "music.note").font(.system(size: size * 0.45, weight: .bold)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
                 }
             }
         }
@@ -134,7 +134,7 @@ struct SettingsNoticesPage: View {
                     if notices.unread > 0 {
                         HStack {
                             Spacer()
-                            Button("全部已读") { notices.markAllRead() }.font(.system(size: 13, weight: .semibold)).foregroundStyle(.cyan)
+                            Button("全部已读") { notices.markAllRead() }.font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
                         }
                     }
                     ForEach(notices.items) { n in card(n) }
@@ -161,7 +161,7 @@ struct SettingsNoticesPage: View {
                         Text(n.action ?? "去看看").font(.system(size: 14, weight: .semibold))
                         Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .bold))
                     }
-                    .foregroundStyle(.cyan)
+                    .foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
                 }
                 .buttonStyle(.plain)
             }
@@ -207,7 +207,7 @@ struct SettingsAboutPage: View {
                         HStack {
                             Text("重看操作介绍").font(.system(size: 15))
                             Spacer()
-                            Image(systemName: "hand.point.up.left").foregroundStyle(.cyan)
+                            Image(systemName: "hand.point.up.left").foregroundStyle(Color(red: 1.0, green: 0.56, blue: 0.42))
                         }
                         .padding(.horizontal, 16).padding(.vertical, 13).contentShape(Rectangle())
                     }
@@ -234,7 +234,7 @@ struct SettingsAboutPage: View {
                 SettingsIcon(symbol: "arrow.triangle.2.circlepath", tint: Color(red: 0.24, green: 0.78, blue: 0.48))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("版本更新").font(.system(size: 15.5, weight: .semibold))
-                    Text(statusText).font(.system(size: 12)).foregroundStyle(update.hasUpdate ? Color.cyan : .white.opacity(0.5))
+                    Text(statusText).font(.system(size: 12)).foregroundStyle(update.hasUpdate ? Color(red: 1.0, green: 0.56, blue: 0.42) : .white.opacity(0.5))
                 }
                 Spacer()
                 Button {
@@ -262,7 +262,7 @@ struct SettingsAboutPage: View {
                 Button { YinDuoAbout.open(r.page ?? YinDuoAbout.siteURL) } label: {
                     Text("去官网下载新版").font(.system(size: 14, weight: .bold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity).frame(height: 42)
-                        .background(Color.cyan, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .background(Color(red: 1.0, green: 0.56, blue: 0.42), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 #endif
@@ -332,7 +332,7 @@ struct SettingsFeedbackHost: ViewModifier {
                         }
                     }
                 }
-                .tint(.cyan)
+                .tint(Color(red: 1.0, green: 0.56, blue: 0.42))
                 .preferredColorScheme(.dark)
             }
             .task {

@@ -45,7 +45,7 @@ enum YinDuoRemote {
 enum YinDuoAbout {
     static var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0" }
     /// 显示名：音多 / 池音（各 target 的 Info.plist）。
-    static var appName: String { Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "音多" }
+    static var appName: String { Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "包子" }
     static var build: String { Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0" }
 
     /// 开源仓库（关于页「源码」）和官网。
@@ -295,7 +295,7 @@ struct NoticePopup: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
                 SettingsIcon(symbol: "bell.badge.fill", tint: .orange)
-                Text("音多通知").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+                Text("包子通知").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
                 Spacer()
                 if let d = notice.date { Text(d).font(.system(size: 12)).foregroundStyle(.white.opacity(0.4)) }
             }
@@ -310,13 +310,13 @@ struct NoticePopup: View {
                     Button(notice.action ?? "去看看") { YinDuoNotices.shared.markRead(notice); close(); YinDuoAbout.open(url) }
                         .buttonStyle(.plain).font(.system(size: 15, weight: .bold)).foregroundStyle(.black)
                         .frame(maxWidth: .infinity).frame(height: 46)
-                        .background(Color.cyan, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(Color(red: 1.0, green: 0.56, blue: 0.42), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
             }
         }
         .padding(22)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(red: 0.05, green: 0.08, blue: 0.13).ignoresSafeArea())
+        .background(Color(red: 0.16, green: 0.10, blue: 0.07).ignoresSafeArea())
         .preferredColorScheme(.dark)
     }
 }

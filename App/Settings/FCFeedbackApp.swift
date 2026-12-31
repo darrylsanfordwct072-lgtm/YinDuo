@@ -2,15 +2,15 @@ import SwiftUI
 
 /// 反馈中心在音多里的配置：名称 / 颜色 / 日志（FCFeedback.swift 是几个 App 共用的，别在那里写 App 专属的东西）
 enum FCFeedbackApp {
-    static let name = "音多"
+    static let name = "包子"
     /// 官网反馈接口的项目名
     static let project = "音多"
 
     // 音多界面固定深色：墨蓝底 + 青色主色
-    static var background: Color { Color(red: 0.035, green: 0.06, blue: 0.10) }
+    static var background: Color { Color(red: 0.16, green: 0.10, blue: 0.07) }
     static var surface: Color { Color.white.opacity(0.07) }
     static var surfaceHigh: Color { Color.white.opacity(0.12) }
-    static var accent: Color { .cyan }
+    static var accent: Color { Color(red: 1.0, green: 0.56, blue: 0.42) }
     static var onAccent: Color { .black }
     static var textPrimary: Color { .white }
     static var textSecondary: Color { .white.opacity(0.6) }
